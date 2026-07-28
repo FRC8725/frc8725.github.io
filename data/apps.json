@@ -32,8 +32,8 @@
       "name": "MistDocs",
       "tag": "Docs",
       "description": "隊伍文件、工程筆記與知識的整理平台。",
-      "thumbnail": "assets/img/placeholders/to-be-continued.svg",
-      "url": null,
+      "thumbnail": "assets/img/apps/mistdocs.png",
+      "url": "https://frc8725-documents.nsshfrc.workers.dev/",
       "col": 3, "row": 2, "colSpan": 2, "rowSpan": 1
     },
     {
