@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Outreach",
+  "title": "STEM",
+  "description": "Gugugaga blablabla dudududu.",
+  "items": [
+    {
+      "id": "2026-robotics-workshop",
+      "title": "Lalalala Blablabla",
+      "date": "2026-05-10",
+      "excerpt": "Lalala gugu gaga, bliblibli babababa.",
+      "thumbnail": "assets/img/stem/workshop.svg",
+      "content": "content/stem/2026-robotics-workshop.md"
+    },
+    {
+      "id": "2025-community-demo",
+      "title": "Babababa Gugugaga",
+      "date": "2025-11-08",
+      "excerpt": "Babababa dudududu, gugugaga blablabla.",
+      "thumbnail": "assets/img/stem/demo.svg",
+      "content": "content/stem/2025-community-demo.md"
+    }
+  ]
+}

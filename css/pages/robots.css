@@ -1,0 +1,93 @@
+/* =====================================================================
+   pages/robots.css — compact robot card grid
+   ===================================================================== */
+
+.robots__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+.robot-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.robot-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-raised);
+}
+.robot-card__media img,
+.robot-card__media iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Click-to-load video poster */
+.robot-card__play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.robot-card__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  transition: background var(--duration-feedback) var(--ease-standard);
+}
+.robot-card__play:hover::before {
+  background: rgba(0, 0, 0, 0.2);
+}
+.robot-card__play-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-feedback) var(--ease-standard);
+}
+.robot-card__play:hover .robot-card__play-icon {
+  transform: scale(1.08);
+}
+
+.robot-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+.robot-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.robot-card__game {
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.robot-card__name {
+  font-family: "elffont-rock", var(--font-family);
+  font-size: var(--text-subheading);
+}

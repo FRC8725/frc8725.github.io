@@ -1,0 +1,35 @@
+{
+  "eyebrow": "Support Us",
+  "headline": "Become a Sponsor",
+  "description": "您的支持能讓更多學生接觸工程與科學。歡迎成為 FRC 8725 的贊助夥伴，與我們一同啟發下一代。",
+  "ctaLabel": "Become a Sponsor",
+  "tiers": [
+    {
+      "id": "gold",
+      "label": "GOLD SPONSORS",
+      "sponsors": [
+        { "name": "Placeholder Gold Co.", "logo": null, "url": null },
+        { "name": "示範黃金贊助商", "logo": null, "url": null }
+      ]
+    },
+    {
+      "id": "silver",
+      "label": "SILVER SPONSORS",
+      "sponsors": [
+        { "name": "Placeholder Silver Inc.", "logo": null, "url": null },
+        { "name": "示範白銀贊助商", "logo": null, "url": null },
+        { "name": "Silver Partner", "logo": null, "url": null }
+      ]
+    },
+    {
+      "id": "bronze",
+      "label": "BRONZE SPONSORS",
+      "sponsors": [
+        { "name": "Bronze Supporter A", "logo": null, "url": null },
+        { "name": "Bronze Supporter B", "logo": null, "url": null },
+        { "name": "Bronze Supporter C", "logo": null, "url": null },
+        { "name": "Bronze Supporter D", "logo": null, "url": null }
+      ]
+    }
+  ]
+}

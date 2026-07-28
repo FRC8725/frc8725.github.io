@@ -1,0 +1,119 @@
+/* =====================================================================
+   pages/sponsors.css — Become a Sponsor + tiered logo wall
+   ===================================================================== */
+
+.sponsors__cta {
+  padding-top: var(--space-16);
+}
+.sponsors__cta .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.sponsors__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.tier__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+.tier__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px; /* small square marker: under 1/4 of 14px */
+  background: var(--color-text-muted);
+  flex: none;
+}
+.tier__title {
+  font-size: var(--text-heading);
+  letter-spacing: 0.12em;
+}
+.tier--gold .tier__dot {
+  background: var(--color-gold);
+}
+.tier--gold .tier__title {
+  color: var(--color-gold);
+}
+.tier--silver .tier__dot {
+  background: var(--color-silver);
+}
+.tier--silver .tier__title {
+  color: var(--color-silver);
+}
+.tier--bronze .tier__dot {
+  background: var(--color-bronze);
+}
+.tier--bronze .tier__title {
+  color: var(--color-bronze);
+}
+
+/* Logo wall: items keep natural ratio and wrap to fill rows. */
+.tier__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.sponsor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  min-width: 180px;
+  min-height: 120px;
+  flex: 1 1 auto;
+  transition: border-color var(--duration-feedback) var(--ease-standard),
+    transform var(--duration-feedback) var(--ease-standard);
+}
+a.sponsor:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+/* Gold sponsors get more visual weight (larger cells). */
+.tier--gold .sponsor {
+  min-width: 260px;
+  min-height: 160px;
+}
+.tier--bronze .sponsor {
+  min-width: 150px;
+  min-height: 100px;
+}
+.sponsor__logo {
+  max-height: 88px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: opacity var(--duration-feedback) var(--ease-standard);
+}
+.tier--gold .sponsor__logo {
+  max-height: 120px;
+}
+a.sponsor:hover .sponsor__logo {
+  opacity: 1;
+}
+.sponsor__name {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-subheading);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .sponsor,
+  .tier--gold .sponsor,
+  .tier--bronze .sponsor {
+    min-width: 100%;
+  }
+}

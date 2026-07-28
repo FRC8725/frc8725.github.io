@@ -1,0 +1,10 @@
+/* =====================================================================
+   pages/stem.css — STEM list layout (uses shared .disclosure component)
+   ===================================================================== */
+
+.stem .article-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 880px;
+}

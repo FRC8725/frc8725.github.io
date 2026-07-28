@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FRC 8725 — Keep Going And Dream It." />
+    <title>FRC 8725</title>
+
+    <link rel="icon" href="icon.ico" type="image/x-icon" />
+
+    <!-- Fonts: TASA falls back gracefully if not installed locally -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/pages/sponsors.css" />
+    <link rel="stylesheet" href="css/pages/news.css" />
+    <link rel="stylesheet" href="css/pages/robots.css" />
+    <link rel="stylesheet" href="css/pages/apps.css" />
+    <link rel="stylesheet" href="css/pages/stem.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app-content">跳至主要內容</a>
+
+    <!-- Global navigation -->
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#/home" aria-label="FRC 8725 首頁">
+          <img class="brand__icon" src="icon.ico" alt="" width="40" height="40" />
+          <span class="brand__text"><strong>MISTY</strong>PANTHER</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+          <ul class="site-nav__list" id="nav-list"><!-- built by JS from routes --></ul>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="開啟選單"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page content is swapped in here without a full reload -->
+    <main id="app-content" class="app-content" tabindex="-1"></main>
+
+    <!-- Global footer -->
+    <footer class="site-footer" id="site-footer"><!-- built by JS from data/site.json --></footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

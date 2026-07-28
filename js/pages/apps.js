@@ -1,0 +1,76 @@
+/* =====================================================================
+   pages/apps.js — Apps: an explicit CSS grid of in-house apps.
+   Each app declares its cell (col/row) and how many columns/rows it
+   spans in data/apps.json. Cards are clickable; the description only
+   appears on hover/focus. No separate button.
+   ===================================================================== */
+
+import { el } from "../core/dom.js";
+import { fetchJSON } from "../core/data.js";
+
+function appCard(app) {
+  const media = app.thumbnail
+    ? el("img.app-card__img", { src: app.thumbnail, alt: `${app.name} 畫面`, loading: "lazy" })
+    : el("span.media-fallback", { text: app.name });
+
+  const overlay = el("div.app-card__overlay", {}, [
+    el("div.app-card__head", {}, [
+      el("h2.app-card__name", { text: app.name }),
+      app.tag ? el("span.badge.app-card__tag", { text: app.tag }) : null,
+    ]),
+    app.description ? el("p.app-card__desc", { text: app.description }) : null,
+  ]);
+
+  // Inline custom properties drive placement; media queries can still
+  // override grid-column / grid-row because those aren't set inline.
+  const style =
+    `--col:${app.col};--row:${app.row};` +
+    `--col-span:${app.colSpan || 1};--row-span:${app.rowSpan || 1}`;
+
+  const children = [media, overlay];
+  if (app.url) {
+    return el(
+      "a.app-card",
+      {
+        href: app.url,
+        style,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": `${app.name}（在新分頁開啟）`,
+      },
+      children
+    );
+  }
+  return el("div.app-card.app-card--static", { style, "aria-label": app.name }, children);
+}
+
+export default async function renderApps() {
+  const data = await fetchJSON("data/apps.json");
+  const apps = data.apps || [];
+  const cols = data.grid?.columns || 4;
+  const rows = data.grid?.rows || Math.ceil(apps.length / cols);
+
+  return el("div.page.apps", {}, [
+    el("section.section--tight", {}, [
+      el("div.container", {}, [
+        el("div.section-header.section-header--center", {}, [
+          el("p.section-header__eyebrow", { text: data.eyebrow || "In-house Tools" }),
+          el("h1.section-header__title", { text: data.title || "Apps" }),
+          data.description
+            ? el("p.section-header__description", { text: data.description })
+            : null,
+        ]),
+        apps.length
+          ? el(
+              "div.apps__grid",
+              { style: `--cols:${cols};--rows:${rows}` },
+              apps.map(appCard)
+            )
+          : el("div.state", {}, [
+              el("h2.state__title", { text: "尚未發布應用程式" }),
+              el("p", { text: "我們正在開發中，敬請期待。" }),
+            ]),
+      ]),
+    ]),
+  ]);
+}

@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Our Machines",
+  "title": "Robots",
+  "description": "",
+  "robots": [
+    {
+      "year": "2026",
+      "name": "Nêsoi - ㄋㄧㄝˋㄙㄨㄛˇㄧ",
+      "game": "REBUILT",
+      "youtube": "S53-U3beygs"
+    },
+    {
+      "year": "2025",
+      "name": "Pontus - ㄆㄥˊㄊㄠˊㄕˋ",
+      "game": "REEFSCAPE",
+      "youtube": "_xsDNelychY"
+    },
+    {
+      "year": "2024",
+      "name": "Chaos - ㄎㄚˇㄜˊㄙ",
+      "game": "CRESCENDO",
+      "youtube": "RNSMcuBLs2s"
+    },
+    {
+      "year": "2023",
+      "name": "Erebos - ㄜˋㄖㄨㄟˋㄅㄛㄙ",
+      "game": "CHARGED UP",
+      "youtube": "lOFJQkifRpo"
+    },
+    {
+      "year": "2022",
+      "name": "le juggernaut - ㄐㄩˋㄨˊㄅㄚˋ",
+      "game": "RAPID REACT",
+      "youtube": "edgrpXRDhq4"
+    }
+  ]
+}

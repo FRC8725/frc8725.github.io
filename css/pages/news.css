@@ -1,0 +1,10 @@
+/* =====================================================================
+   pages/news.css — News list layout (uses shared .disclosure component)
+   ===================================================================== */
+
+.news .article-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 880px;
+}

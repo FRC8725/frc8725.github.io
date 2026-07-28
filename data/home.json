@@ -1,0 +1,27 @@
+{
+  "team": "FRC 8725",
+  "hero": {
+    "logo": "icon.ico",
+    "tagline": "Keep Going\n& Dream It.",
+    "accentWord": "Dream"
+  },
+  "about": {
+    "eyebrow": "Who We Are",
+    "title": "ABOUT OUR TEAM",
+    "paragraphs": [
+      "FRC 8725 是一支由高中學生組成的機器人競賽隊伍，致力於透過 FIRST Robotics Competition 提供學生具挑戰性且有意義的參與機會。我們的成員來自不同背景，因為對工程與科學的熱情而聚在一起。",
+      "在業界導師與 FRC 校友的指導下，隊員學習工程、設計、數學與電腦科學等實務技能，並在合作與競爭中培養問題解決、專案管理與團隊溝通的能力。",
+      "我們相信，機器人不只是比賽，更是一段啟發夢想、培養未來科技人才的旅程。"
+    ]
+  },
+  "first": {
+    "title": "FIRST",
+    "paragraphs": [
+      "FIRST（For Inspiration and Recognition of Science and Technology）是一個為高中學生設立的非營利組織，目標是打造一個科學與科技受到重視、年輕人以成為科技英雄為夢想的世界。",
+      "透過 FIRST Robotics Competition，學生能在真實的工程挑戰中學習與成長，並體會團隊合作與良性競爭（Gracious Professionalism）的精神。"
+    ],
+    "cta": { "label": "了解更多 FIRST", "url": "https://www.firstinspires.org/" },
+    "image": "assets/img/first.svg",
+    "imageAlt": "FIRST 機器人競賽現場"
+  }
+}

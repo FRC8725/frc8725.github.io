@@ -1,0 +1,184 @@
+/* =====================================================================
+   pages/home.css — Home hero, ABOUT OUR TEAM, FIRST
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Dark overlay keeps the tagline legible over the photo. */
+  background: linear-gradient(
+      180deg,
+      rgba(18, 18, 18, 0.55),
+      rgba(18, 18, 18, 0.35) 45%,
+      rgba(18, 18, 18, 0.85)
+    ),
+    url("../../assets/img/home-background.png") center / cover no-repeat,
+    var(--color-background);
+}
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+  padding-block: var(--space-16);
+}
+.hero__logo {
+  width: clamp(160px, 28vw, 260px);
+  height: auto;
+  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.5));
+  animation: hero-float 6s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.hero__title {
+  font-size: var(--text-display);
+  letter-spacing: 0.01em;
+  max-width: 16ch;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+.hero__scroll {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  animation: hero-float 2.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------
+   ABOUT OUR TEAM
+   --------------------------------------------------------------------- */
+.about {
+  position: relative;
+  overflow: hidden;
+}
+.about__stripes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 220px;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 26px,
+    rgba(198, 84, 61, 0.5) 26px 34px,
+    transparent 34px 60px
+  );
+  mask-image: linear-gradient(90deg, #000, transparent);
+  pointer-events: none;
+}
+.about__inner {
+  position: relative;
+}
+.about__body {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-subheading);
+}
+
+/* ---------------------------------------------------------------------
+   FIRST — full-bleed colored band with image
+   --------------------------------------------------------------------- */
+.first {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(
+    135deg,
+    var(--cffy-theme-primary-a0),
+    #a8402d
+  );
+  color: var(--color-text-primary);
+}
+.first__content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--space-24) var(--space-12);
+}
+.first__text {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.first__title {
+  font-size: var(--text-title);
+  letter-spacing: 0.14em;
+}
+.first .section-header__rule {
+  background: var(--color-text-primary);
+}
+.first__paragraph {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--text-subheading);
+  line-height: var(--leading-normal);
+}
+.first__cta {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+  background: var(--color-text-primary);
+  color: var(--color-text-on-primary);
+}
+.first__cta:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+.first__media {
+  position: relative;
+  min-height: 420px;
+}
+.first__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .about__stripes {
+    width: 120px;
+  }
+  .about__body {
+    font-size: var(--text-body);
+  }
+  .first {
+    grid-template-columns: 1fr;
+  }
+  .first__content {
+    justify-content: flex-start;
+    padding: var(--space-16) var(--space-6);
+    order: 2;
+  }
+  .first__media {
+    order: 1;
+    min-height: 260px;
+  }
+}

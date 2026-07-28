@@ -1,0 +1,309 @@
+/* =====================================================================
+   base.css — design tokens, reset, typography, utilities
+   All colors and fonts are exposed as CSS variables (design tokens).
+   Raw palette tokens (--cffy-*) are layered under semantic tokens so the
+   whole theme can be re-skinned from one place.
+   ===================================================================== */
+
+@font-face {
+  font-family: "elffont-rock";
+  src: url("../assets/fonts/elffont-rock.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Font family token ---- */
+  --font-family: "TASA Explorer", "TASA Orbiter", "IBM Plex Sans JP", sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---- Raw palette (base tokens) ---- */
+  --cffy-theme-light-a0: #ffffff;
+  --cffy-theme-dark-a0: #000000;
+
+  --cffy-theme-primary-a0: #c6543d;
+  --cffy-theme-primary-a10: #ce6651;
+  --cffy-theme-primary-a20: #d57864;
+  --cffy-theme-primary-a30: #dc8977;
+  --cffy-theme-primary-a40: #e29a8a;
+  --cffy-theme-primary-a50: #e8ab9d;
+
+  --cffy-theme-surface-a0: #121212;
+  --cffy-theme-surface-a10: #252525;
+  --cffy-theme-surface-a20: #393939;
+  --cffy-theme-surface-a30: #4f4f4f;
+  --cffy-theme-surface-a40: #666666;
+  --cffy-theme-surface-a50: #7d7d7d;
+
+  --cffy-theme-success-a0: #7dff95;
+  --cffy-theme-success-a10: #9dffac;
+  --cffy-theme-success-a20: #b8ffc1;
+
+  --cffy-theme-warning-a0: #ffbc5e;
+  --cffy-theme-warning-a10: #ffca83;
+  --cffy-theme-warning-a20: #ffd8a4;
+
+  --cffy-theme-danger-a0: #ff8080;
+  --cffy-theme-danger-a10: #ff9b99;
+  --cffy-theme-danger-a20: #ffb5b2;
+
+  --cffy-theme-info-a0: #87d1ff;
+  --cffy-theme-info-a10: #a1dbff;
+  --cffy-theme-info-a20: #b9e4ff;
+
+  /* ---- Semantic color tokens (use these in components) ---- */
+  --color-background: var(--cffy-theme-surface-a0);
+  --color-surface: var(--cffy-theme-surface-a10);
+  --color-surface-raised: var(--cffy-theme-surface-a20);
+  --color-surface-hover: var(--cffy-theme-surface-a30);
+
+  --color-text-primary: var(--cffy-theme-light-a0);
+  --color-text-secondary: #c9c9c9;
+  --color-text-muted: var(--cffy-theme-surface-a50);
+  --color-text-on-primary: var(--cffy-theme-dark-a0);
+
+  --color-primary: var(--cffy-theme-primary-a0);
+  --color-primary-hover: var(--cffy-theme-primary-a10);
+  --color-primary-soft: var(--cffy-theme-primary-a30);
+
+  --color-border: var(--cffy-theme-surface-a20);
+  --color-border-strong: var(--cffy-theme-surface-a30);
+  --color-focus: var(--cffy-theme-primary-a20);
+
+  --color-success: var(--cffy-theme-success-a0);
+  --color-warning: var(--cffy-theme-warning-a0);
+  --color-danger: var(--cffy-theme-danger-a0);
+  --color-info: var(--cffy-theme-info-a0);
+
+  --color-gold: #e8c15a;
+  --color-silver: #c7ccd1;
+  --color-bronze: #c98a5e;
+
+  /* ---- Spacing scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ---- Typography scale ---- */
+  --text-caption: 0.75rem;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-subheading: 1.25rem;
+  --text-heading: 1.75rem;
+  --text-title: 2.5rem;
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.6;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Radius / shadow / border ---- */
+  /* Radius kept restrained: a corner radius must stay below 1/4 of the
+     element's shorter side. No "pill" token — fully rounded ends break
+     that rule on buttons/badges/nav. */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+
+  --border-hairline: 1px solid var(--color-border);
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --header-height: 72px;
+
+  /* ---- Motion ---- */
+  --duration-feedback: 160ms;
+  --duration-page: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+
+  /* ---- z-index scale ---- */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+}
+
+/* ---------------------------------------------------------------------
+   Reset
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------------
+   Scrollbar — themed to match the surface palette
+   --------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-raised) transparent;
+}
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-raised);
+  border-radius: 2px;
+  border: 4px solid var(--color-background); /* inset the thumb from the track */
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-background);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------------------------------------------------------------------
+   Focus visibility (accessibility)
+   --------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100%;
+  z-index: var(--z-toast);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+  transition: top var(--duration-feedback) var(--ease-standard);
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.text-accent {
+  color: var(--color-primary);
+}

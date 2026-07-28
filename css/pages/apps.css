@@ -1,0 +1,159 @@
+/* =====================================================================
+   pages/apps.css — explicit grid of in-house apps.
+   Cells are placed from JSON (--col/--row/--col-span/--row-span).
+   The description reveals on hover/focus over a translucent panel.
+   ===================================================================== */
+
+.apps__grid {
+  --duration-app-hover: 480ms;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-rows: repeat(var(--rows, 3), clamp(150px, 20vw, 230px));
+  gap: var(--space-4);
+}
+
+.app-card {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  grid-column: var(--col) / span var(--col-span);
+  grid-row: var(--row) / span var(--row-span);
+  transition: transform var(--duration-app-hover) var(--ease-standard);
+}
+a.app-card:hover,
+a.app-card:focus-visible {
+  transform: translateY(-3px);
+}
+
+.app-card__img,
+.app-card .media-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-app-hover) var(--ease-standard),
+    filter var(--duration-app-hover) var(--ease-standard);
+}
+
+/* The app screen stays unobstructed until the card is hovered or focused. */
+.app-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-background) 88%, transparent),
+    transparent 68%
+  );
+}
+.app-card__overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-primary) 76%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-app-hover) var(--ease-standard);
+}
+.app-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.app-card__name {
+  font-size: clamp(var(--text-subheading), 3vw, var(--text-heading));
+  color: var(--color-text-primary);
+}
+.app-card__tag {
+  flex: none;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  color: var(--color-text-primary);
+}
+
+.app-card__desc {
+  position: relative;
+  z-index: 1;
+  max-width: 38ch;
+  max-height: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(var(--text-label), 2vw, var(--text-body));
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(12px);
+  transition: max-height var(--duration-app-hover) var(--ease-standard),
+    opacity var(--duration-app-hover) var(--ease-standard),
+    transform var(--duration-app-hover) var(--ease-standard);
+}
+
+.app-card:hover .app-card__overlay::before,
+.app-card:focus-visible .app-card__overlay::before,
+.app-card:focus-within .app-card__overlay::before {
+  opacity: 1;
+}
+.app-card:hover .app-card__desc,
+.app-card:focus-visible .app-card__desc,
+.app-card:focus-within .app-card__desc {
+  max-height: 8em;
+  opacity: 1;
+  transform: translateY(0);
+}
+.app-card:hover .app-card__img,
+.app-card:focus-visible .app-card__img,
+.app-card:focus-within .app-card__img {
+  filter: saturate(0.75) brightness(0.8);
+  transform: scale(1.025);
+}
+
+@container (max-width: 360px) {
+  .app-card__name {
+    font-size: var(--text-subheading);
+  }
+  .app-card__tag {
+    display: none;
+  }
+}
+
+/* ---- Responsive: drop explicit placement and flow naturally ---- */
+@media (max-width: 900px) {
+  .apps__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: clamp(180px, 40vw, 240px);
+  }
+  .app-card {
+    grid-column: auto / span 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 560px) {
+  .apps__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .app-card__overlay::before {
+    opacity: 1;
+  }
+  .app-card__desc {
+    max-height: 8em;
+    opacity: 1;
+    transform: none;
+  }
+}

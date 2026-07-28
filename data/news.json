@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Latest",
+  "title": "News",
+  "description": "Blablabla gugugaga lalalala.",
+  "items": [
+    {
+      "id": "2026-season-kickoff",
+      "title": "Blablabla Gugugaga",
+      "date": "2026-01-04",
+      "excerpt": "Blabla gugu gaga, lalala babababa dudududu.",
+      "thumbnail": "assets/img/news/kickoff.svg",
+      "content": "content/news/2026-season-kickoff.md"
+    },
+    {
+      "id": "2025-regional-recap",
+      "title": "Gugugaga Bliblibli",
+      "date": "2025-03-22",
+      "excerpt": "Gugugaga blablabla, bibibibi wobble wobble.",
+      "thumbnail": "assets/img/news/regional.svg",
+      "content": "content/news/2025-regional-recap.md"
+    }
+  ]
+}
