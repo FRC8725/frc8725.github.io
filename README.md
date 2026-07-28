@@ -2,7 +2,7 @@
 
 這個網站記錄 FRC 8725 MISTYPANTHER 的團隊故事、機器人作品、應用工具、推廣活動與合作夥伴，讓隊員、家長、贊助商及所有關心團隊的人都能快速認識我們。
 
-[link](https://frc8725.github.io/FRC8725-Website)
+[link](https://frc8725.github.io/)
 
 ## 網站內容
 
