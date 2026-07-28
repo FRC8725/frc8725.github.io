@@ -1,7 +1,7 @@
 {
   "eyebrow": "Our Machines",
   "title": "Robots",
-  "description": "",
+  "description": "content/descriptions/robots.md",
   "robots": [
     {
       "year": "2026",
@@ -29,7 +29,7 @@
     },
     {
       "year": "2022",
-      "name": "le juggernaut - ㄐㄩˋㄨˊㄅㄚˋ",
+      "name": "le juggernaut - ㄓㄨˇㄗㄞˇ",
       "game": "RAPID REACT",
       "youtube": "edgrpXRDhq4"
     }

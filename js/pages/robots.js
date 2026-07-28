@@ -7,6 +7,7 @@
 import { el } from "../core/dom.js";
 import { fetchJSON } from "../core/data.js";
 import { iconSpan } from "../core/icons.js";
+import { sectionDescription } from "../core/section-description.js";
 
 /** Media block: click-to-load YouTube, else photo, else name fallback. */
 function robotMedia(robot) {
@@ -60,6 +61,7 @@ function robotCard(robot) {
 export default async function renderRobots() {
   const data = await fetchJSON("data/robots.json");
   const robots = [...(data.robots || [])].sort((a, b) => (a.year < b.year ? 1 : -1));
+  const description = await sectionDescription(data.description);
 
   return el("div.page.robots", {}, [
     el("section.section--tight", {}, [
@@ -68,9 +70,7 @@ export default async function renderRobots() {
           el("p.section-header__eyebrow", { text: data.eyebrow || "Our Machines" }),
           el("h1.section-header__title", { text: data.title || "Robots" }),
           el("div.section-header__rule"),
-          data.description
-            ? el("p.section-header__description", { text: data.description })
-            : null,
+          description,
         ]),
         robots.length
           ? el("div.robots__grid", {}, robots.map(robotCard))

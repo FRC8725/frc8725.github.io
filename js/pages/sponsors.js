@@ -7,10 +7,21 @@
 import { el } from "../core/dom.js";
 import { fetchJSON } from "../core/data.js";
 import { iconSpan } from "../core/icons.js";
+import { sectionDescription } from "../core/section-description.js";
 
 const TIER_CLASS = { gold: "tier--gold", silver: "tier--silver", bronze: "tier--bronze" };
 
 function sponsorItem(sponsor) {
+  const placement = [
+    ["--col", sponsor.col],
+    ["--row", sponsor.row],
+    ["--col-span", sponsor.colSpan],
+    ["--row-span", sponsor.rowSpan],
+  ]
+    .filter(([, value]) => Number.isInteger(value) && value > 0)
+    .map(([property, value]) => `${property}:${value}`)
+    .join(";");
+
   const inner = sponsor.logo
     ? el("img.sponsor__logo", {
         src: sponsor.logo,
@@ -27,16 +38,18 @@ function sponsorItem(sponsor) {
         target: "_blank",
         rel: "noopener noreferrer",
         "aria-label": sponsor.name,
+        style: placement || null,
       },
       [inner]
     );
   }
-  return el("div.sponsor", { "aria-label": sponsor.name }, [inner]);
+  return el("div.sponsor", { "aria-label": sponsor.name, style: placement || null }, [inner]);
 }
 
 export default async function renderSponsors() {
   const data = await fetchJSON("data/sponsors.json");
   const page = el("div.page.sponsors");
+  const description = await sectionDescription(data.description);
 
   /* ---- Become a Sponsor ---- */
   page.append(
@@ -45,9 +58,7 @@ export default async function renderSponsors() {
         el("div.section-header.section-header--center", {}, [
           el("p.section-header__eyebrow", { text: data.eyebrow || "Support Us" }),
           el("h1.section-header__title", { text: data.headline }),
-          data.description
-            ? el("p.section-header__description", { text: data.description })
-            : null,
+          description,
         ]),
         el(
           "button.btn.btn--primary",
@@ -66,19 +77,25 @@ export default async function renderSponsors() {
   const tiersWrap = el("div.container.sponsors__tiers");
   for (const tier of data.tiers) {
     if (!tier.sponsors?.length) continue;
-    tiersWrap.append(
-      el(`section.tier.${TIER_CLASS[tier.id] || ""}`, { "aria-labelledby": `tier-${tier.id}` }, [
+    const columns = tier.grid?.columns || 1;
+    const rows = tier.grid?.rows || Math.ceil(tier.sponsors.length / columns);
+    const tierSection = el(
+      `section.tier.${TIER_CLASS[tier.id] || ""}`,
+      { "aria-labelledby": `tier-${tier.id}` },
+      [
         el("div.tier__head", {}, [
           el("span.tier__dot", { "aria-hidden": "true" }),
           el("h2.tier__title", { id: `tier-${tier.id}`, text: tier.label }),
         ]),
         el(
           "div.tier__grid",
-          {},
+          { style: `--cols:${columns};--rows:${rows}` },
           tier.sponsors.map(sponsorItem)
         ),
-      ])
+      ]
     );
+    if (tier.color) tierSection.style.setProperty("--tier-color", tier.color);
+    tiersWrap.append(tierSection);
   }
   page.append(tiersWrap);
 

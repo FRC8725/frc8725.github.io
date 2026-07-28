@@ -1,61 +1,91 @@
-# FRC 8725 Website
+# FRC 8725 MISTYPANTHER 網站指南
 
-FRC 8725 隊伍的靜態網站。單頁應用（SPA）架構，切換頁面時只更新內容區塊，不重新整理整頁。內容以 JSON / Markdown 儲存，方便維護與擴充。
+這個網站記錄 FRC 8725 MISTYPANTHER 的團隊故事、機器人作品、應用工具、推廣活動與合作夥伴，讓隊員、家長、贊助商及所有關心團隊的人都能快速認識我們。
 
-## 執行方式
+[link](https://frc8725.github.io/FRC8725-Website)
 
-本網站使用 `fetch()` 讀取 JSON 與 Markdown，並使用 ES modules。**請透過本機伺服器開啟**（直接用 `file://` 開啟 `index.html` 會因瀏覽器安全限制而無法載入資料）。
+## 網站內容
 
-```bash
-# 任選一種，於專案根目錄執行後開啟 http://localhost:8000
-python -m http.server 8000
-# 或
-npx serve .
-```
+### Home
 
-部署至 GitHub Pages、Netlify、Vercel 等靜態主機皆可直接運作。
+首頁呈現團隊識別、核心精神與簡介，並介紹 FIRST Robotics Competition。首頁背景會輪播團隊照片，適合放置具代表性的比賽、製作及團隊合照。
 
-## 資料夾結構
+### Sponsors
 
-```
-index.html                 入口；含全域 header / footer 骨架
-icon.ico                   隊伍 icon（favicon、header/footer logo、Home hero 皆使用）
-css/
-  base.css                 設計 tokens（顏色、字體、間距、圓角…）、reset、utilities
-  layout.css               header、nav、footer、頁面切換動畫
-  components.css           按鈕、卡片、badge、狀態、disclosure、prose 等共用元件
-  pages/                   各頁面專屬樣式（home / sponsors / news / robots / apps / stem）
-js/
-  main.js                  啟動點：路由表、導覽、footer
-  core/
-    router.js              hash 路由（#/home），只替換 <main> 內容
-    dom.js                 DOM 建構小工具（el / mount / clear）
-    data.js                fetch JSON / 文字，含快取
-    markdown.js            無相依的 Markdown → HTML 轉換
-    icons.js               載入並內嵌 SVG 圖示（支援 currentColor）
-    article-list.js        News / STEM 共用的可展開文章列表
-  pages/                   各頁面渲染模組
-assets/
-  icons/                   介面圖示，全部為獨立 .svg 檔
-  img/                     各頁圖片（含 home-background.png，多為佔位圖）
-data/                      各頁資料（JSON）
-  site.json                隊名、聯絡資訊、社群連結（footer）
-  home.json  sponsors.json  news.json  robots.json  apps.json  stem.json
-content/
-  news/*.md                News 文章完整內容
-  stem/*.md                STEM 活動完整內容
-```
+贊助頁介紹支持團隊的合作夥伴。贊助商依等級分類，每個標誌可安排不同的位置與展示大小。
 
-## 如何新增內容
+新增或調整贊助商時，請確認：
 
-- **新增新聞 / STEM 活動**：在對應的 `.md` 檔寫入完整內容，再於 `data/news.json` 或 `data/stem.json` 新增一筆（標題、日期、摘要、縮圖、`content` 指向該 `.md`）。
-- **新增贊助商**：編輯 `data/sponsors.json`，於對應等級加入 `{ name, logo, url }`；無 `logo` 時會自動顯示名稱。
-- **新增機器人 / App**：編輯 `data/robots.json` 或 `data/apps.json`。
-- **新增整個頁面**：在 `assets/js/pages/` 建立 render 模組，於 `assets/js/main.js` 的 `routes` 陣列註冊，並視需要新增 `assets/css/pages/xxx.css`。
+- 名稱與正式資料一致。
+- 標誌清楚、完整，並保留原始品牌色彩。
+- 官方連結正確且可以開啟。
+- 贊助等級、順序及展示比例符合目前合作關係。
+- 未經授權時，不修改贊助商標誌的顏色、比例或內容。
 
-## 設計系統
+### Robots
 
-- 所有顏色與字體皆透過 `base.css` 的 CSS 變數（design tokens）使用，未在元件中寫死色碼。
-- 深色主題，主色為珊瑚紅（`--color-primary`）。語意化 tokens 讓日後改色 / 換主題只需改一處。
-- 圖示一律以 `.svg` 儲存於 `assets/icons/`。
-- 響應式：支援手機、平板、桌面與直式 / 橫式。
+機器人頁依年份展示歷屆作品，可搭配比賽名稱、機器人名稱、照片或影片。
+
+每一季建議收錄：
+
+- 年份與賽季名稱。
+- 機器人的正式名稱。
+- 最具代表性的照片或介紹影片。
+- 能反映該季特色的簡短說明。
+
+### Apps
+
+應用工具頁展示團隊自行開發或維護的工具。每個項目應清楚說明名稱、用途、目前狀態及開啟連結。
+
+尚未公開或仍在製作中的項目，可以使用統一的「To Be Continued」佔位圖片。
+
+### News
+
+新聞頁用來發布比賽成果、團隊公告、重要里程碑及活動紀錄。文章標題應簡潔明確，封面圖片應能直接代表文章內容。
+
+撰寫新聞時建議包含：
+
+- 事件日期與地點。
+- 參與成員或合作單位。
+- 活動成果與重要紀錄。
+- 團隊從中獲得的經驗。
+- 相關照片、影片或延伸連結。
+
+### STEM
+
+STEM 頁記錄工作坊、校園推廣、社區展示及教育活動，呈現團隊在競賽之外的社會參與。
+
+內容可包含活動目的、參與對象、進行方式、活動成果與現場照片。
+
+## 內容撰寫原則
+
+- 使用清楚、自然且容易理解的文字。
+- 中文內容使用繁體中文，英文專有名詞維持官方寫法。
+- 團隊名稱統一使用「FRC 8725 MISTYPANTHER」。
+- 人名、公司名稱、比賽名稱及年份發布前需再次核對。
+- 避免使用尚未確認的成績、合作消息或活動資訊。
+- 對外內容應保持專業、真誠，並尊重所有隊員與合作夥伴。
+
+## 圖片使用原則
+
+- 優先選擇清楚、主體明確且能代表內容的照片。
+- 避免使用模糊、過暗、嚴重裁切或含有無關資訊的圖片。
+- 發布人物照片前，應確認適合公開使用。
+- 贊助商標誌必須使用官方提供的版本。
+- 同一頁面的圖片風格與裁切方式應盡量一致。
+
+## 發布前檢查
+
+每次更新網站後，請確認：
+
+- 標題、內文、日期與名稱沒有錯字。
+- 所有圖片皆能正常顯示。
+- 所有外部連結皆能正確開啟。
+- 手機與電腦上都能清楚閱讀。
+- 新內容出現在正確的頁面與順序。
+- 尚未完成的內容已使用適當的佔位說明。
+- 沒有公開個人聯絡方式或其他不適合公開的資訊。
+
+## 內容維護建議
+
+比賽期間應定期更新新聞、機器人資訊與活動成果；合作關係異動時，應同步更新贊助商頁面。每個賽季結束後，建議進行一次完整檢查，整理過期連結、補充重要紀錄，並確認網站內容仍能準確代表團隊。

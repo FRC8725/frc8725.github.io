@@ -29,36 +29,30 @@
   width: 14px;
   height: 14px;
   border-radius: 2px; /* small square marker: under 1/4 of 14px */
-  background: var(--color-text-muted);
+  background: var(--tier-color, var(--color-text-muted));
   flex: none;
 }
 .tier__title {
   font-size: var(--text-heading);
   letter-spacing: 0.12em;
+  color: var(--tier-color, inherit);
 }
-.tier--gold .tier__dot {
-  background: var(--color-gold);
+.tier--gold {
+  --tier-color: var(--color-gold);
 }
-.tier--gold .tier__title {
-  color: var(--color-gold);
+.tier--silver {
+  --tier-color: var(--color-silver);
 }
-.tier--silver .tier__dot {
-  background: var(--color-silver);
-}
-.tier--silver .tier__title {
-  color: var(--color-silver);
-}
-.tier--bronze .tier__dot {
-  background: var(--color-bronze);
-}
-.tier--bronze .tier__title {
-  color: var(--color-bronze);
+.tier--bronze {
+  --tier-color: var(--color-bronze);
 }
 
-/* Logo wall: items keep natural ratio and wrap to fill rows. */
+/* Explicit tier grids; placement is driven by sponsors.json. */
 .tier__grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 1), minmax(120px, auto));
+  grid-auto-rows: minmax(120px, auto);
   gap: var(--space-4);
 }
 .sponsor {
@@ -69,9 +63,9 @@
   background: var(--color-surface);
   border: var(--border-hairline);
   border-radius: var(--radius-lg);
-  min-width: 180px;
   min-height: 120px;
-  flex: 1 1 auto;
+  grid-column: var(--col, auto) / span var(--col-span, 1);
+  grid-row: var(--row, auto) / span var(--row-span, 1);
   transition: border-color var(--duration-feedback) var(--ease-standard),
     transform var(--duration-feedback) var(--ease-standard);
 }
@@ -81,11 +75,9 @@ a.sponsor:hover {
 }
 /* Gold sponsors get more visual weight (larger cells). */
 .tier--gold .sponsor {
-  min-width: 260px;
   min-height: 160px;
 }
 .tier--bronze .sponsor {
-  min-width: 150px;
   min-height: 100px;
 }
 .sponsor__logo {
@@ -93,15 +85,9 @@ a.sponsor:hover {
   max-width: 100%;
   width: auto;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.85;
-  transition: opacity var(--duration-feedback) var(--ease-standard);
 }
 .tier--gold .sponsor__logo {
   max-height: 120px;
-}
-a.sponsor:hover .sponsor__logo {
-  opacity: 1;
 }
 .sponsor__name {
   font-weight: var(--weight-semibold);
@@ -110,10 +96,20 @@ a.sponsor:hover .sponsor__logo {
   text-align: center;
 }
 
+@media (max-width: 900px) {
+  .tier__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(120px, auto);
+  }
+  .sponsor {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
 @media (max-width: 520px) {
-  .sponsor,
-  .tier--gold .sponsor,
-  .tier--bronze .sponsor {
-    min-width: 100%;
+  .tier__grid {
+    grid-template-columns: 1fr;
   }
 }

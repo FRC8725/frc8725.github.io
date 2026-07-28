@@ -7,6 +7,7 @@
 
 import { el } from "../core/dom.js";
 import { fetchJSON } from "../core/data.js";
+import { sectionDescription } from "../core/section-description.js";
 
 function appCard(app) {
   const media = app.thumbnail
@@ -49,6 +50,7 @@ export default async function renderApps() {
   const apps = data.apps || [];
   const cols = data.grid?.columns || 4;
   const rows = data.grid?.rows || Math.ceil(apps.length / cols);
+  const description = await sectionDescription(data.description);
 
   return el("div.page.apps", {}, [
     el("section.section--tight", {}, [
@@ -56,9 +58,7 @@ export default async function renderApps() {
         el("div.section-header.section-header--center", {}, [
           el("p.section-header__eyebrow", { text: data.eyebrow || "In-house Tools" }),
           el("h1.section-header__title", { text: data.title || "Apps" }),
-          data.description
-            ? el("p.section-header__description", { text: data.description })
-            : null,
+          description,
         ]),
         apps.length
           ? el(

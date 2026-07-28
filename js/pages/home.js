@@ -27,6 +27,33 @@ function tagline(text, accent) {
   return nodes;
 }
 
+function heroBackground(hero) {
+  const backgrounds = Array.isArray(hero.backgrounds) ? hero.backgrounds.filter(Boolean) : [];
+  const container = el("div.hero__bg", { "aria-hidden": "true" });
+  const slides = backgrounds.map((src, index) => {
+    const slide = el(`div.hero__slide${index === 0 ? ".is-active" : ""}`);
+    slide.style.backgroundImage = `url("${src}")`;
+    return slide;
+  });
+  container.append(...slides);
+
+  if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let current = 0;
+    const interval = Math.max(1000, Number(hero.slideInterval) || 5000);
+    const timer = window.setInterval(() => {
+      if (!container.isConnected) {
+        window.clearInterval(timer);
+        return;
+      }
+      slides[current].classList.remove("is-active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("is-active");
+    }, interval);
+  }
+
+  return container;
+}
+
 export default async function renderHome() {
   const data = await fetchJSON("data/home.json");
   const page = el("div.page.home");
@@ -35,7 +62,7 @@ export default async function renderHome() {
   const hero = data.hero;
   page.append(
     el("section.hero", { "aria-labelledby": "hero-title" }, [
-      el("div.hero__bg", { "aria-hidden": "true" }),
+      heroBackground(hero),
       el("div.hero__inner.container", {}, [
         el("img.hero__logo", {
           src: hero.logo,

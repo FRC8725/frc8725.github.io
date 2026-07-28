@@ -3,7 +3,16 @@
   "hero": {
     "logo": "icon.ico",
     "tagline": "Keep Going\n& Dream It.",
-    "accentWord": "Dream"
+    "accentWord": "Dream",
+    "backgrounds": [
+      "assets/img/home-background/1.png",
+      "assets/img/home-background/2.png",
+      "assets/img/home-background/3.png",
+      "assets/img/home-background/4.png",
+      "assets/img/home-background/5.png",
+      "assets/img/home-background/6.png"
+    ],
+    "slideInterval": 5000
   },
   "about": {
     "eyebrow": "Who We Are",
@@ -21,7 +30,7 @@
       "透過 FIRST Robotics Competition，學生能在真實的工程挑戰中學習與成長，並體會團隊合作與良性競爭（Gracious Professionalism）的精神。"
     ],
     "cta": { "label": "了解更多 FIRST", "url": "https://www.firstinspires.org/" },
-    "image": "assets/img/first.svg",
+    "image": "assets/img/first.jpg",
     "imageAlt": "FIRST 機器人競賽現場"
   }
 }

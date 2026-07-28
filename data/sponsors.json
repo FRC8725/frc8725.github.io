@@ -1,34 +1,61 @@
 {
   "eyebrow": "Support Us",
   "headline": "Become a Sponsor",
-  "description": "您的支持能讓更多學生接觸工程與科學。歡迎成為 FRC 8725 的贊助夥伴，與我們一同啟發下一代。",
+  "description": "content/descriptions/sponsors.md",
   "ctaLabel": "Become a Sponsor",
   "tiers": [
     {
+      "id": "platinum",
+      "label": "PLATINUM SPONSORS",
+      "color": "#D9D9D9",
+      "grid": { "columns": 3, "rows": 2 },
+      "sponsors": [
+        { "name": "新北市政府教育局", "logo": "assets/img/sponsors/ntpc.png", "url": "https://www.ntpc.edu.tw/", "col": 1, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "信義房屋", "logo": "assets/img/sponsors/sinyi.png", "url": null, "col": 2, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "中華凌雲", "logo": "assets/img/sponsors/orange.png", "url": null, "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "璟騰滾珠科技股份有限公司", "logo": "assets/img/sponsors/gten.png", "url": null, "col": 1, "row": 2, "colSpan": 1, "rowSpan": 1 },
+        { "name": "微星科技", "logo": "assets/img/sponsors/msi.png", "url": "https://tw-store.msi.com/", "col": 2, "row": 2, "colSpan": 1, "rowSpan": 1 },
+        { "name": "Nanshan High School", "logo": "assets/img/sponsors/nssh.png", "url": "https://www.nssh.ntpc.edu.tw/", "col": 3, "row": 2, "colSpan": 1, "rowSpan": 1 }
+      ]
+    },
+    {
       "id": "gold",
       "label": "GOLD SPONSORS",
+      "color": "#e8c15a",
+      "grid": { "columns": 3, "rows": 1 },
       "sponsors": [
-        { "name": "Placeholder Gold Co.", "logo": null, "url": null },
-        { "name": "示範黃金贊助商", "logo": null, "url": null }
+        { "name": "Gene Haas Foundation", "logo": "assets/img/sponsors/haas.png", "url": "https://www.ghaasfoundation.org/", "col": 1, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "凱士士", "logo": "assets/img/sponsors/kss.png", "url": "https://www.kss.com.tw/", "col": 2, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "利達特殊鋼行", "logo": "assets/img/sponsors/ld.png", "url": null, "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1 }
       ]
     },
     {
       "id": "silver",
       "label": "SILVER SPONSORS",
+      "color": "#c7ccd1",
+      "grid": { "columns": 1, "rows": 1 },
       "sponsors": [
-        { "name": "Placeholder Silver Inc.", "logo": null, "url": null },
-        { "name": "示範白銀贊助商", "logo": null, "url": null },
-        { "name": "Silver Partner", "logo": null, "url": null }
+        { "name": "GEMMA", "logo": "assets/img/sponsors/gemma.png", "url": null, "col": 1, "row": 1, "colSpan": 1, "rowSpan": 1 }
       ]
     },
     {
       "id": "bronze",
       "label": "BRONZE SPONSORS",
+      "color": "#c98a5e",
+      "grid": { "columns": 1, "rows": 1 },
       "sponsors": [
-        { "name": "Bronze Supporter A", "logo": null, "url": null },
-        { "name": "Bronze Supporter B", "logo": null, "url": null },
-        { "name": "Bronze Supporter C", "logo": null, "url": null },
-        { "name": "Bronze Supporter D", "logo": null, "url": null }
+        { "name": "崧隆實業", "logo": "assets/img/sponsors/zl.png", "url": "https://www.zongtools.com/", "col": 1, "row": 1, "colSpan": 1, "rowSpan": 1 }
+      ]
+    },
+    {
+      "id": "spec",
+      "label": "SPECIAL THANKS",
+      "color": "#c6543d",
+      "grid": { "columns": 3, "rows": 1 },
+      "sponsors": [
+        { "name": "辰冠有限公司", "logo": "assets/img/sponsors/ck.png", "url": null, "col": 1, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "KINON", "logo": "assets/img/sponsors/kinon.png", "url": null, "col": 2, "row": 1, "colSpan": 1, "rowSpan": 1 },
+        { "name": "小灶房", "logo": "assets/img/sponsors/aj.png", "url": null, "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1 }
       ]
     }
   ]

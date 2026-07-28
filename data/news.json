@@ -1,7 +1,7 @@
 {
   "eyebrow": "Latest",
   "title": "News",
-  "description": "Blablabla gugugaga lalalala.",
+  "description": "content/descriptions/news.md",
   "items": [
     {
       "id": "2026-season-kickoff",

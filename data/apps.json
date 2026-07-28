@@ -1,14 +1,14 @@
 {
   "eyebrow": "In-house Tools",
   "title": "Mist Apps.",
-  "description": "我們自行開發的網頁應用程式，涵蓋偵察、數據分析與團隊協作。將游標移到方塊上可查看簡介，點擊即可開啟。",
+  "description": "content/descriptions/apps.md",
   "grid": { "columns": 4, "rows": 3 },
   "apps": [
     {
       "name": "MistScout",
       "tag": "Scouting",
       "description": "賽場即時偵察系統，快速記錄各隊表現並同步至雲端，協助策略決策。",
-      "thumbnail": "assets/img/apps/tidescout.svg",
+      "thumbnail": "assets/img/apps/mistscout.png",
       "url": "https://frc8725-analysis.nsshfrc.workers.dev/",
       "col": 1, "row": 1, "colSpan": 2, "rowSpan": 2
     },
@@ -16,31 +16,31 @@
       "name": "MistStorage",
       "tag": "Storage",
       "description": "隊伍檔案與資料的集中儲存及管理平台。",
-      "thumbnail": "assets/img/apps/nautilus.svg",
-      "url": "#/apps",
+      "thumbnail": "assets/img/apps/miststorage.png",
+      "url": "https://frc8725.github.io/FRC8725-Workshop/",
       "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1
     },
     {
       "name": "MistAttend",
       "tag": "Attendance",
       "description": "隊員出席、簽到與活動參與紀錄工具。",
-      "thumbnail": "assets/img/apps/tidematch.svg",
-      "url": "#/apps",
+      "thumbnail": "assets/img/apps/mistattend.png",
+      "url": "https://frc8725.github.io/FRC8725-Attendance-System/",
       "col": 4, "row": 1, "colSpan": 1, "rowSpan": 1
     },
     {
       "name": "MistDocs",
       "tag": "Docs",
       "description": "隊伍文件、工程筆記與知識的整理平台。",
-      "thumbnail": "assets/img/apps/binder.svg",
+      "thumbnail": "assets/img/placeholders/to-be-continued.svg",
       "url": null,
       "col": 3, "row": 2, "colSpan": 2, "rowSpan": 1
     },
     {
-      "name": "MistPart",
+      "name": "MistParts",
       "tag": "Fabrication",
       "description": "管理待加工的零件檔案與加工進度。",
-      "thumbnail": "assets/img/apps/tideshot.svg",
+      "thumbnail": "assets/img/placeholders/to-be-continued.svg",
       "url": null,
       "col": 1, "row": 3, "colSpan": 4, "rowSpan": 1
     }

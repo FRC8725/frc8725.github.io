@@ -18,15 +18,32 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  background: var(--color-background);
+}
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   /* Dark overlay keeps the tagline legible over the photo. */
   background: linear-gradient(
-      180deg,
-      rgba(18, 18, 18, 0.55),
-      rgba(18, 18, 18, 0.35) 45%,
-      rgba(18, 18, 18, 0.85)
-    ),
-    url("../../assets/img/home-background.png") center / cover no-repeat,
-    var(--color-background);
+    180deg,
+    rgba(18, 18, 18, 0.55),
+    rgba(18, 18, 18, 0.35) 45%,
+    rgba(18, 18, 18, 0.85)
+  );
+}
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-standard);
+}
+.hero__slide.is-active {
+  opacity: 1;
 }
 .hero__inner {
   display: flex;
@@ -180,5 +197,11 @@
   .first__media {
     order: 1;
     min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide {
+    transition: none;
   }
 }

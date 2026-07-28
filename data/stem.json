@@ -1,7 +1,7 @@
 {
   "eyebrow": "Outreach",
   "title": "STEM",
-  "description": "Gugugaga blablabla dudududu.",
+  "description": "content/descriptions/stem.md",
   "items": [
     {
       "id": "2026-robotics-workshop",

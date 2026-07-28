@@ -5,13 +5,13 @@
   },
   "contact": {
     "address": "No. 41, Guangfu Rd., Zhonghe Dist., New Taipei City 235073, Taiwan",
-    "email": "frc8725@example.com",
-    "phone": "+886 0000 000 000"
+    "email": "nsshfrc@gm.nssh.ntpc.edu.tw",
+    "phone": "+886 2 2245-3000 #451"
   },
   "social": [
-    { "type": "youtube", "label": "YouTube", "url": "https://www.youtube.com/" },
-    { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/" },
-    { "type": "github", "label": "GitHub", "url": "https://github.com/" }
+    { "type": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@frc8725" },
+    { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/frc_8725/" },
+    { "type": "github", "label": "GitHub", "url": "https://github.com/FRC8725" }
   ],
   "copyrightYear": 2026
 }
