@@ -40,8 +40,8 @@
       "name": "MistParts",
       "tag": "Fabrication",
       "description": "管理待加工的零件檔案與加工進度。",
-      "thumbnail": "assets/img/placeholders/to-be-continued.svg",
-      "url": null,
+      "thumbnail": "assets/img/apps/mistparts.png",
+      "url": "https://frc8725.github.io/FRC8725-MistParts/",
       "col": 1, "row": 3, "colSpan": 4, "rowSpan": 1
     }
   ]
