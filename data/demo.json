@@ -1,0 +1,8 @@
+{
+  "tabs": [
+    { "path": "/home", "duration": 5000 },
+    { "path": "/sponsors", "duration": 5000 },
+    { "path": "/robots", "duration": 5000 },
+    { "path": "/apps", "duration": 10000 }
+  ]
+}
