@@ -28,28 +28,49 @@ function tagline(text, accent) {
 }
 
 function heroBackground(hero) {
-  const backgrounds = Array.isArray(hero.backgrounds) ? hero.backgrounds.filter(Boolean) : [];
   const container = el("div.hero__bg", { "aria-hidden": "true" });
-  const slides = backgrounds.map((src, index) => {
-    const slide = el(`div.hero__slide${index === 0 ? ".is-active" : ""}`);
-    slide.style.backgroundImage = `url("${src}")`;
-    return slide;
-  });
-  container.append(...slides);
+  const portraitQuery = window.matchMedia("(orientation: portrait)");
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let timer;
 
-  if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let current = 0;
-    const interval = Math.max(1000, Number(hero.slideInterval) || 5000);
-    const timer = window.setInterval(() => {
-      if (!container.isConnected) {
-        window.clearInterval(timer);
-        return;
-      }
-      slides[current].classList.remove("is-active");
-      current = (current + 1) % slides.length;
-      slides[current].classList.add("is-active");
-    }, interval);
-  }
+  const backgroundsForDevice = () => {
+    const configured = hero.backgrounds;
+    if (Array.isArray(configured)) return configured.filter(Boolean);
+
+    const preferred = portraitQuery.matches ? configured?.vertical : configured?.horizontal;
+    const fallback = portraitQuery.matches ? configured?.horizontal : configured?.vertical;
+    return (preferred?.length ? preferred : fallback || []).filter(Boolean);
+  };
+
+  const renderSlides = () => {
+    window.clearInterval(timer);
+    container.replaceChildren();
+
+    const slides = backgroundsForDevice().map((src, index) => {
+      const slide = el(`div.hero__slide${index === 0 ? ".is-active" : ""}`);
+      slide.style.backgroundImage = `url("${src}")`;
+      return slide;
+    });
+    container.append(...slides);
+
+    if (slides.length > 1 && !reduceMotionQuery.matches) {
+      let current = 0;
+      const interval = Math.max(1000, Number(hero.slideInterval) || 5000);
+      timer = window.setInterval(() => {
+        if (!container.isConnected) {
+          window.clearInterval(timer);
+          return;
+        }
+        slides[current].classList.remove("is-active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("is-active");
+      }, interval);
+    }
+  };
+
+  portraitQuery.addEventListener("change", renderSlides);
+  reduceMotionQuery.addEventListener("change", renderSlides);
+  renderSlides();
 
   return container;
 }
@@ -72,7 +93,9 @@ export default async function renderHome() {
         }),
         el("h1.hero__title", { id: "hero-title" }, tagline(hero.tagline, hero.accentWord)),
       ]),
-      el("div.hero__scroll", { "aria-hidden": "true" }, [iconSpan("chevron-down")]),
+      el("a.hero__scroll", { href: "#about-title", "aria-label": "前往關於團隊" }, [
+        iconSpan("chevron-down"),
+      ]),
     ])
   );
 

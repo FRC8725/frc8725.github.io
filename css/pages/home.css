@@ -81,7 +81,28 @@
   transform: translateX(-50%);
   color: var(--color-text-muted);
   font-size: 1.5rem;
-  animation: hero-float 2.4s ease-in-out infinite;
+  animation: hero-scroll-float 2.4s ease-in-out infinite;
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: 50%;
+  transition: color 180ms var(--ease-standard), background-color 180ms var(--ease-standard);
+}
+@keyframes hero-scroll-float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -10px);
+  }
+}
+.hero__scroll:hover,
+.hero__scroll:focus-visible {
+  color: var(--color-text-primary);
+}
+.hero__scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------------

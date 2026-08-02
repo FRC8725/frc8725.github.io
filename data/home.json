@@ -4,14 +4,28 @@
     "logo": "icon.ico",
     "tagline": "Keep Going\n& Dream It.",
     "accentWord": "Dream",
-    "backgrounds": [
-      "assets/img/home-background/1.png",
-      "assets/img/home-background/2.png",
-      "assets/img/home-background/3.png",
-      "assets/img/home-background/4.png",
-      "assets/img/home-background/5.png",
-      "assets/img/home-background/6.png"
-    ],
+    "backgrounds": {
+      "horizontal": [
+        "assets/img/home-background/horizontal/1.png",
+        "assets/img/home-background/horizontal/2.png",
+        "assets/img/home-background/horizontal/3.png",
+        "assets/img/home-background/horizontal/4.png",
+        "assets/img/home-background/horizontal/5.png",
+        "assets/img/home-background/horizontal/6.png"
+      ],
+      "vertical": [
+        "assets/img/home-background/vertical/1.png",
+        "assets/img/home-background/vertical/2.png",
+        "assets/img/home-background/vertical/3.png",
+        "assets/img/home-background/vertical/4.png",
+        "assets/img/home-background/vertical/5.png",
+        "assets/img/home-background/vertical/6.png",
+        "assets/img/home-background/vertical/7.png",
+        "assets/img/home-background/vertical/8.png",
+        "assets/img/home-background/vertical/9.png",
+        "assets/img/home-background/vertical/10.png"
+      ]
+    },
     "slideInterval": 5000
   },
   "about": {
