@@ -13,8 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(style);
 
-    // 2. 選擇要套用動畫的區塊（預設為整個 body）
-    const targetElement = document.body;
+    // 2. 只讓路由內容轉場，導覽列維持可見以避免切換時跳動
+    const targetElement = document.getElementById('app-content');
+    if (!targetElement) return;
     targetElement.classList.add('demo-transition');
 
     // 3. 讀取設定檔並執行邏輯
