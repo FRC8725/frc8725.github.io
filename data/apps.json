@@ -17,7 +17,7 @@
       "tag": "Storage",
       "description": "隊伍工具與財產的集中管理平台，同時整合 Data Matrix 條碼優化工具借用登記。",
       "thumbnail": "assets/img/apps/miststorage.png",
-      "url": "https://frc8725.github.io/FRC8725-Workshop/",
+      "url": "https://frc8725-workshop.nsshfrc.workers.dev/",
       "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1
     },
     {
@@ -25,7 +25,7 @@
       "tag": "Attendance",
       "description": "隊員出席、簽到與活動參與紀錄工具。",
       "thumbnail": "assets/img/apps/mistattend.png",
-      "url": "https://frc8725.github.io/FRC8725-Attendance-System/",
+      "url": "https://frc8725-attendance.nsshfrc.workers.dev/",
       "col": 4, "row": 1, "colSpan": 1, "rowSpan": 1
     },
     {
@@ -41,8 +41,16 @@
       "tag": "Fabrication",
       "description": "管理待加工的零件檔案與加工進度的單一整合平台。",
       "thumbnail": "assets/img/apps/mistparts.png",
-      "url": "https://frc8725.github.io/FRC8725-MistParts/",
-      "col": 1, "row": 3, "colSpan": 4, "rowSpan": 1
+      "url": "https://frc8725-parts.nsshfrc.workers.dev/",
+      "col": 1, "row": 3, "colSpan": 2, "rowSpan": 1
+    },
+    {
+      "name": "MistTasks",
+      "tag": "Tasks",
+      "description": "管理任務與待辦事項的單一整合平台。",
+      "thumbnail": "assets/img/apps/misttasks.png",
+      "url": "https://frc8725-tasks.nsshfrc.workers.dev/",
+      "col": 3, "row": 3, "colSpan": 2, "rowSpan": 1
     }
   ]
 }
