@@ -42,7 +42,7 @@
       "description": "管理待加工的零件檔案與加工進度的單一整合平台。",
       "thumbnail": "assets/img/apps/mistparts.png",
       "url": "https://frc8725-mistparts.nsshfrc.workers.dev/",
-      "col": 1, "row": 3, "colSpan": 4, "rowSpan": 1
+      "col": 1, "row": 3, "colSpan": 2, "rowSpan": 1
     }
     ,
     {
@@ -51,7 +51,7 @@
       "description": "管理團隊任務與待辦事項的單一整合平台。",
       "thumbnail": "assets/img/apps/misttasks.png",
       "url": "https://frc8725-tasks.nsshfrc.workers.dev/",
-      "col": 1, "row": 3, "colSpan": 4, "rowSpan": 1
+      "col": 3, "row": 3, "colSpan": 2, "rowSpan": 1
     }
   ]
 }
