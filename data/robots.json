@@ -77,28 +77,13 @@
           "awards": []
         }
       ],
-      "poster": "assets/img/2026/yeditepe-alliance-robots.webp",
       "milestones": {
         "major": true,
         "items": [
           "隊史首座區域賽冠軍",
           "首次晉級 FIRST 世界賽"
         ]
-      },
-      "photos": [
-        {
-          "src": "assets/img/2026/yeditepe-alliance-celebration.webp",
-          "alt": "Yeditepe 區域賽冠軍聯盟 8725、4481、10907 在場上慶祝"
-        },
-        {
-          "src": "assets/img/2026/yeditepe-team-medals.webp",
-          "alt": "8725 隊員咬著金牌，旁邊是 2026 WINNER 冠軍旗和獎座"
-        },
-        {
-          "src": "assets/img/2026/yeditepe-alliance-robots.webp",
-          "alt": "三支聯盟隊伍和機器人 Nêsoi 的合照"
-        }
-      ]
+      }
     },
     {
       "year": "2025",

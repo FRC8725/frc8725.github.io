@@ -433,8 +433,8 @@ a.robot-card:focus-visible .robot-card__more .icon {
 
 /* Crop the black bars baked into 4:3 YouTube hqdefault thumbnails */
 .robot-card__media img.is-letterbox {
-  inset: -12.5% 0;
-  height: 125%;
+  inset: -16.7% 0;
+  height: 133.4%;
 }
 .robot-detail__media.is-letterbox .robot-card__play {
   background-size: auto 133.4%;
