@@ -1,0 +1,50 @@
+{
+  "eyebrow": "Who We Are",
+  "title": "Team 8725",
+  "lead": "我們是新北市立南山高級中學的 FRC 機器人團隊 MISTYPANTHER。2021 年暑假成立、2022 年首次參賽，目標是代表臺灣站上 FRC 世界舞台。",
+  "founded": {
+    "label": "2021 年 7 月成立",
+    "text": "從一群想做機器人的學生開始，一路從資格賽打進季後賽，2026 年拿下兩座區域賽冠軍並晉級世界賽。"
+  },
+  "story": [
+    "8725 是 FIRST 大會指定給本校 FRC 團隊的正式隊伍編號。每個賽季從一月賽題公布開始，我們要在幾週內設計、加工並寫好一台機器人，再帶它到世界各地的區域賽和各國隊伍同場競技。",
+    "比賽之外，我們也到國小帶 STEM 課程、和國內外隊伍交流，並自己開發隊伍使用的網頁工具，把在比賽裡學到的東西分享出去。"
+  ],
+  "subteams": [
+    {
+      "name": "硬體組",
+      "en": "Hardware",
+      "text": "負責機構設計、CAD、零件加工與組裝，把策略變成能上場的機器人。"
+    },
+    {
+      "name": "軟體組",
+      "en": "Software",
+      "text": "撰寫機器人程式與自動階段，並開發隊伍內部使用的 Mist 系列網頁工具。",
+      "link": {
+        "label": "看看 MistApps",
+        "href": "#/apps"
+      }
+    },
+    {
+      "name": "行政組",
+      "en": "Operations",
+      "text": "經營社群、聯繫贊助夥伴、規劃 STEM 推廣活動，讓更多人認識 FRC。",
+      "link": {
+        "label": "STEM 推廣紀錄",
+        "href": "#/stem"
+      }
+    }
+  ],
+  "cta": {
+    "title": "一起寫下下一個賽季",
+    "text": "不論是贊助、合作或交流，都歡迎和我們聯絡。",
+    "primary": {
+      "label": "成為贊助夥伴",
+      "href": "#/sponsors"
+    },
+    "secondary": {
+      "label": "追蹤 Instagram",
+      "href": "https://www.instagram.com/frc_8725/"
+    }
+  }
+}

@@ -11,7 +11,10 @@ import { hydrateIcons, iconSpan } from "./icons.js";
 
 /** Format an ISO date (YYYY-MM-DD) for display; fall back to raw string. */
 export function formatDate(iso) {
-  const d = new Date(iso);
+  // "YYYY-MM-DD" is parsed as UTC by Date(); build a local date instead
+  // so visitors west of UTC do not see the previous day.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("zh-Hant", { year: "numeric", month: "long", day: "numeric" });
 }
@@ -23,7 +26,7 @@ function thumb(item) {
     ]);
   }
   return el("div.disclosure__thumb", {}, [
-    el("span.media-fallback", { text: item.title }),
+    el("span.media-fallback", { text: "FRC 8725" }),
   ]);
 }
 
@@ -65,6 +68,16 @@ function articleItem(item, index) {
       try {
         const md = await fetchText(item.content);
         panelInner.innerHTML = renderMarkdown(md);
+        if (item.source) {
+          panelInner.append(
+            el("p.article-source", {}, [
+              el("a", { href: item.source, target: "_blank", rel: "noopener noreferrer" }, [
+                iconSpan("instagram"),
+                el("span", { text: "在 Instagram 看原文與照片" }),
+              ]),
+            ])
+          );
+        }
         hydrateIcons(panelInner);
       } catch (err) {
         panelInner.innerHTML = "";
@@ -76,7 +89,7 @@ function articleItem(item, index) {
     }
   });
 
-  return el("article.disclosure", {}, [summary, panel]);
+  return el("article.disclosure.reveal", {}, [summary, panel]);
 }
 
 /**

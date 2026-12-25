@@ -4,20 +4,69 @@
   "description": "content/descriptions/news.md",
   "items": [
     {
-      "id": "2026-season-kickoff",
-      "title": "Blablabla Gugugaga",
-      "date": "2026-01-04",
-      "excerpt": "Blabla gugu gaga, lalala babababa dudududu.",
-      "thumbnail": "assets/img/news/kickoff.svg",
-      "content": "content/news/2026-season-kickoff.md"
+      "id": "2026-short-video-workshop",
+      "title": "參加短影音企劃與剪輯研習",
+      "date": "2026-12-08",
+      "excerpt": "在 FRC 9427 舉辦的研習中學習短影音企劃與 CapCut 剪輯，並實作一支 FRC 介紹影片。",
+      "content": "content/news/2026-short-video-workshop.md",
+      "source": "https://www.instagram.com/frc_8725/p/DgrwvQBkmdA/"
     },
     {
-      "id": "2025-regional-recap",
-      "title": "Gugugaga Bliblibli",
-      "date": "2025-03-22",
-      "excerpt": "Gugugaga blablabla, bibibibi wobble wobble.",
-      "thumbnail": "assets/img/news/regional.svg",
-      "content": "content/news/2025-regional-recap.md"
+      "id": "2026-patriot-memory",
+      "title": "感謝博帝科技 Patriot Memory 贊助",
+      "date": "2026-12-04",
+      "excerpt": "拜訪博帝科技分享新賽季規劃，並正式獲得贊助支持。",
+      "content": "content/news/2026-patriot-memory.md",
+      "source": "https://www.instagram.com/frc_8725/p/DgiEw2CMcd0/"
+    },
+    {
+      "id": "2026-team-4481-exchange",
+      "title": "與荷蘭 FRC 4481 線上交流",
+      "date": "2026-11-21",
+      "excerpt": "分組交流活動規劃、Impact Award 準備與海外參賽經驗。",
+      "content": "content/news/2026-team-4481-exchange.md",
+      "source": "https://www.instagram.com/frc_8725/p/DgAIQIOkmjV/"
+    },
+    {
+      "id": "2026-ai-frc-center",
+      "title": "新北市 AI × FRC 科技人才培育中心啟動",
+      "date": "2026-11-19",
+      "excerpt": "與新北市各校聯合成立的人才培育中心在 11/16 正式啟動。",
+      "content": "content/news/2026-ai-frc-center.md",
+      "source": "https://www.instagram.com/frc_8725/p/Df7ERlIkoR5/"
+    },
+    {
+      "id": "2026-lockheed-martin",
+      "title": "感謝 Lockheed Martin 贊助",
+      "date": "2026-11-12",
+      "excerpt": "全球航太科技企業 Lockheed Martin 支持 FRC 8725。",
+      "content": "content/news/2026-lockheed-martin.md",
+      "source": "https://www.instagram.com/frc_8725/p/DfpBwERS_LY/"
+    },
+    {
+      "id": "2026-freshman-cup",
+      "title": "新生盃拿下聯盟亞軍",
+      "date": "2026-11-03",
+      "excerpt": "新生第一次站上賽場，與 9999、9501 組成聯盟拿下亞軍。",
+      "content": "content/news/2026-freshman-cup.md",
+      "source": "https://www.instagram.com/frc_8725/p/DfR1iqYkn63/"
+    },
+    {
+      "id": "2026-turkiye-regional-winners",
+      "title": "土耳其兩場區域賽連續奪冠",
+      "date": "2026-03-09",
+      "excerpt": "Bosphorus 與 Yeditepe Regional 雙冠軍，並晉級 FIRST Championship。",
+      "thumbnail": "assets/img/2026/yeditepe-alliance-robots.webp",
+      "content": "content/news/2026-turkiye-regional-winners.md"
+    },
+    {
+      "id": "2026-robot-reveal",
+      "title": "2026 機器人 Nêsoi 亮相",
+      "date": "2026-02-21",
+      "excerpt": "REBUILT 賽季機器人 Nêsoi 正式發表。",
+      "thumbnail": "assets/img/2026/yeditepe-alliance-robots.webp",
+      "content": "content/news/2026-robot-reveal.md",
+      "source": "https://www.instagram.com/frc_8725/reel/DVYZvkageDl/"
     }
   ]
 }

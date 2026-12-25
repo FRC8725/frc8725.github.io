@@ -4,20 +4,24 @@
   "description": "content/descriptions/stem.md",
   "items": [
     {
-      "id": "2026-robotics-workshop",
-      "title": "Lalalala Blablabla",
-      "date": "2026-05-10",
-      "excerpt": "Lalala gugu gaga, bliblibli babababa.",
-      "thumbnail": "assets/img/stem/workshop.svg",
-      "content": "content/stem/2026-robotics-workshop.md"
+      "id": "2026-yucai-paper-top",
+      "title": "育才國小 STEM 課程：紙陀螺",
+      "date": "2026-11-09",
+      "excerpt": "用簡單材料動手做紙陀螺，認識轉動背後的科學原理。",
+      "content": "content/stem/2026-yucai-paper-top.md",
+      "source": "https://www.instagram.com/frc_8725/p/DfhUShzknMR/"
     },
     {
-      "id": "2025-community-demo",
-      "title": "Babababa Gugugaga",
-      "date": "2025-11-08",
-      "excerpt": "Babababa dudududu, gugugaga blablabla.",
-      "thumbnail": "assets/img/stem/demo.svg",
-      "content": "content/stem/2025-community-demo.md"
+      "id": "2026-yucai-catapult",
+      "title": "育才國小 STEM 課程：投石器",
+      "date": "2026-11-02",
+      "excerpt": "帶國小學生組裝、測試投石器，並介紹 FRC 的分組合作。",
+      "content": "content/stem/2026-yucai-catapult.md",
+      "source": "https://www.instagram.com/frc_8725/p/DfUZBy7kszh/"
     }
-  ]
+  ],
+  "stats": {
+    "events": 2,
+    "period": "2026"
+  }
 }

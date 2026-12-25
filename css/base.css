@@ -5,12 +5,14 @@
    whole theme can be re-skinned from one place.
    ===================================================================== */
 
+/* Lami Elf — free to embed; keep the notice inside the file:
+   https://lami.lemigame.com/font/LICENSE.txt */
 @font-face {
-  font-family: "elffont-rock";
-  src: url("../assets/fonts/elffont-rock.otf") format("opentype");
+  font-family: "Lami Elf";
+  src: url("../assets/fonts/LamiElf.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block; /* never flash the homophones it is typed with */
 }
 
 :root {
@@ -60,10 +62,11 @@
 
   --color-text-primary: var(--cffy-theme-light-a0);
   --color-text-secondary: #c9c9c9;
-  --color-text-muted: var(--cffy-theme-surface-a50);
+  --color-text-muted: #a3a3a3; /* AA contrast on card surfaces */
   --color-text-on-primary: var(--cffy-theme-dark-a0);
 
   --color-primary: var(--cffy-theme-primary-a0);
+  --color-primary-text: #ec7a62; /* orange used as text: AA contrast */
   --color-primary-hover: var(--cffy-theme-primary-a10);
   --color-primary-soft: var(--cffy-theme-primary-a30);
 
@@ -109,9 +112,8 @@
   --weight-bold: 700;
 
   /* ---- Radius / shadow / border ---- */
-  /* Radius kept restrained: a corner radius must stay below 1/4 of the
-     element's shorter side. No "pill" token — fully rounded ends break
-     that rule on buttons/badges/nav. */
+  /* A corner radius must never exceed 1/3 of the element's shorter side,
+     so there is no pill or circle token. */
   --radius-sm: 3px;
   --radius-md: 5px;
   --radius-lg: 8px;
@@ -199,7 +201,7 @@ body {
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--color-surface-hover);
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-corner {
@@ -305,5 +307,12 @@ h4 {
 }
 
 .text-accent {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+/* Elvish block text (core/robot-name.js) */
+.elf-text {
+  font-family: "Lami Elf";
+  font-weight: var(--weight-regular); /* the font has one weight */
+  white-space: nowrap;
 }

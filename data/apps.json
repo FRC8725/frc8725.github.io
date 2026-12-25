@@ -2,15 +2,22 @@
   "eyebrow": "In-house Tools",
   "title": "Mist Apps.",
   "description": "content/descriptions/apps.md",
-  "grid": { "columns": 4, "rows": 3 },
+  "grid": {
+    "columns": 4,
+    "rows": 4
+  },
   "apps": [
     {
-      "name": "MistScout",
-      "tag": "Scouting",
-      "description": "賽場即時偵察系統，快速記錄各隊表現並同步至雲端，協助策略決策。",
-      "thumbnail": "assets/img/apps/mistscout.png",
-      "url": "https://frc8725-analysis.nsshfrc.workers.dev/",
-      "col": 1, "row": 1, "colSpan": 2, "rowSpan": 2
+      "name": "MistTools",
+      "tag": "Design",
+      "access": "public",
+      "description": "機構設計工具箱：皮帶、鏈條、齒輪比計算與零件清單，不用登入就能用。",
+      "thumbnail": "assets/img/apps/misttools.webp",
+      "url": "https://frc8725.github.io/FRC8725-Tools/",
+      "col": 1,
+      "row": 1,
+      "colSpan": 2,
+      "rowSpan": 2
     },
     {
       "name": "MistStorage",
@@ -18,7 +25,11 @@
       "description": "隊伍工具與財產的集中管理平台，同時整合 Data Matrix 條碼優化工具借用登記。",
       "thumbnail": "assets/img/apps/miststorage.png",
       "url": "https://frc8725-workshop.nsshfrc.workers.dev/",
-      "col": 3, "row": 1, "colSpan": 1, "rowSpan": 1
+      "col": 3,
+      "row": 1,
+      "colSpan": 1,
+      "rowSpan": 1,
+      "access": "private"
     },
     {
       "name": "MistAttend",
@@ -26,7 +37,11 @@
       "description": "隊員出席、簽到與活動參與紀錄工具。",
       "thumbnail": "assets/img/apps/mistattend.png",
       "url": "https://frc8725-attendance.nsshfrc.workers.dev/",
-      "col": 4, "row": 1, "colSpan": 1, "rowSpan": 1
+      "col": 4,
+      "row": 1,
+      "colSpan": 1,
+      "rowSpan": 1,
+      "access": "private"
     },
     {
       "name": "MistDocs",
@@ -34,7 +49,11 @@
       "description": "供團隊內部文件、工程筆記與知識的整理平台。",
       "thumbnail": "assets/img/apps/mistdocs.png",
       "url": "https://frc8725-documents.nsshfrc.workers.dev/",
-      "col": 3, "row": 2, "colSpan": 2, "rowSpan": 1
+      "col": 3,
+      "row": 2,
+      "colSpan": 2,
+      "rowSpan": 1,
+      "access": "private"
     },
     {
       "name": "MistParts",
@@ -42,16 +61,35 @@
       "description": "管理待加工的零件檔案與加工進度的單一整合平台。",
       "thumbnail": "assets/img/apps/mistparts.png",
       "url": "https://frc8725-mistparts.nsshfrc.workers.dev/",
-      "col": 1, "row": 3, "colSpan": 2, "rowSpan": 1
-    }
-    ,
+      "col": 1,
+      "row": 3,
+      "colSpan": 2,
+      "rowSpan": 1,
+      "access": "private"
+    },
     {
       "name": "MistTasks",
       "tag": "Tasks",
       "description": "管理團隊任務與待辦事項的單一整合平台。",
       "thumbnail": "assets/img/apps/misttasks.png",
       "url": "https://frc8725-tasks.nsshfrc.workers.dev/",
-      "col": 3, "row": 3, "colSpan": 2, "rowSpan": 1
+      "col": 3,
+      "row": 3,
+      "colSpan": 2,
+      "rowSpan": 1,
+      "access": "private"
+    },
+    {
+      "name": "MistScout",
+      "tag": "Scouting",
+      "description": "賽場即時偵察系統，快速記錄各隊表現並同步至雲端，協助策略決策。",
+      "thumbnail": "assets/img/apps/mistscout.png",
+      "url": "https://frc8725-analysis.nsshfrc.workers.dev/",
+      "col": 1,
+      "row": 4,
+      "colSpan": 4,
+      "rowSpan": 1,
+      "access": "private"
     }
   ]
 }

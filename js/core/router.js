@@ -6,6 +6,7 @@
 
 import { el, mount } from "./dom.js";
 import { hydrateIcons } from "./icons.js";
+import { enhance, resetMotion } from "./motion.js";
 
 export class Router {
   /**
@@ -44,6 +45,11 @@ export class Router {
 
     if (this.onNavigate) this.onNavigate(route);
     document.title = `${route.label} · FRC 8725`;
+    this.setDescription(route.description);
+
+    // Let the previous page remove its window listeners and timers.
+    this._dispose?.();
+    this._dispose = null;
 
     // Loading state
     mount(
@@ -55,11 +61,17 @@ export class Router {
 
     try {
       const node = await route.page({ params, navigate: this.go.bind(this) });
-      if (token !== this._token) return; // a newer navigation superseded this one
+      if (token !== this._token) {
+        node.dispose?.(); // a newer navigation superseded this one
+        return;
+      }
+      this._dispose = node.dispose;
+      resetMotion();
       mount(this.outlet, node);
       hydrateIcons(this.outlet);
-      this.outlet.focus({ preventScroll: true });
+      enhance(this.outlet);
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      this.announce();
     } catch (err) {
       if (token !== this._token) return;
       console.error(err);
@@ -75,6 +87,30 @@ export class Router {
         ])
       );
     }
+  }
+
+  /** Keep <meta name="description"> in step with the current page. */
+  setDescription(text) {
+    const meta = document.querySelector('meta[name="description"]');
+    if (!meta) return;
+    if (!this._defaultDescription) this._defaultDescription = meta.content;
+    meta.content = text || this._defaultDescription;
+  }
+
+  /**
+   * After a route change, move focus to the page heading so screen readers
+   * read the new page, and keyboard users start from the top of it.
+   * The very first load keeps focus where the browser put it.
+   */
+  announce() {
+    if (!this._started) {
+      this._started = true;
+      return;
+    }
+    const heading = this.outlet.querySelector("h1");
+    const target = heading || this.outlet;
+    if (heading && !heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   }
 
   /** Programmatic navigation. */

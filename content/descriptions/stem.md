@@ -1,1 +1,1 @@
-Gugugaga blablabla dudududu.
+比賽之外，我們走進校園與社區，用動手做的課程讓更多孩子認識科學與工程。

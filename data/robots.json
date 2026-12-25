@@ -5,33 +5,250 @@
   "robots": [
     {
       "year": "2026",
-      "name": "Nêsoi - ㄋㄧㄝˋㄙㄨㄛˇㄧ",
+      "name": "Nêsoi",
+      "zhuyin": "ㄋㄧㄝˋㄙㄨㄛˇㄧ",
+      "elf": "聶所衣",
       "game": "REBUILT",
-      "youtube": "S53-U3beygs"
+      "youtube": "S53-U3beygs",
+      "repo": "https://github.com/FRC8725/2026-Robot",
+      "extraRepos": [
+        {
+          "label": "2026 Offseason",
+          "url": "https://github.com/FRC8725/2026_Offseason"
+        }
+      ],
+      "events": [
+        {
+          "name": "Bosphorus Regional",
+          "week": "Week 1",
+          "qual": {
+            "rank": 1,
+            "teams": 33,
+            "w": 10,
+            "l": 2,
+            "t": 0
+          },
+          "playoff": {
+            "w": 5,
+            "l": 0,
+            "t": 0
+          },
+          "result": "冠軍",
+          "awards": [
+            "Regional Winners",
+            "Excellence in Engineering Award"
+          ],
+          "winner": "regional"
+        },
+        {
+          "name": "Yeditepe Regional",
+          "week": "Week 2",
+          "qual": {
+            "rank": 2,
+            "teams": 29,
+            "w": 11,
+            "l": 2,
+            "t": 0
+          },
+          "playoff": {
+            "w": 5,
+            "l": 0,
+            "t": 0
+          },
+          "result": "冠軍",
+          "awards": [
+            "Regional Winners",
+            "Autonomous Award"
+          ],
+          "winner": "regional"
+        },
+        {
+          "name": "FIRST Championship — Curie Division",
+          "week": "Championship",
+          "qual": {
+            "rank": 56,
+            "teams": 74,
+            "w": 4,
+            "l": 5,
+            "t": 0
+          },
+          "playoff": null,
+          "result": "晉級世界賽",
+          "awards": []
+        }
+      ],
+      "poster": "assets/img/2026/yeditepe-alliance-robots.webp",
+      "milestones": {
+        "major": true,
+        "items": [
+          "隊史首座區域賽冠軍",
+          "首次晉級 FIRST 世界賽"
+        ]
+      },
+      "photos": [
+        {
+          "src": "assets/img/2026/yeditepe-alliance-celebration.webp",
+          "alt": "Yeditepe 區域賽冠軍聯盟 8725、4481、10907 在場上慶祝"
+        },
+        {
+          "src": "assets/img/2026/yeditepe-team-medals.webp",
+          "alt": "8725 隊員咬著金牌，旁邊是 2026 WINNER 冠軍旗和獎座"
+        },
+        {
+          "src": "assets/img/2026/yeditepe-alliance-robots.webp",
+          "alt": "三支聯盟隊伍和機器人 Nêsoi 的合照"
+        }
+      ]
     },
     {
       "year": "2025",
-      "name": "Pontus - ㄆㄥˊㄊㄠˊㄕˋ",
+      "name": "Pontus",
+      "zhuyin": "ㄆㄥˊㄊㄠˊㄕˋ",
+      "elf": "朋桃是",
       "game": "REEFSCAPE",
-      "youtube": "_xsDNelychY"
+      "youtube": "_xsDNelychY",
+      "repo": "https://github.com/FRC8725/2025-Robot",
+      "extraRepos": [
+        {
+          "label": "2025 Offseason",
+          "url": "https://github.com/FRC8725/2025-Offseason"
+        }
+      ],
+      "events": [
+        {
+          "name": "New Taipei City Regional",
+          "week": "Week 2",
+          "qual": {
+            "rank": 6,
+            "teams": 37,
+            "w": 9,
+            "l": 2,
+            "t": 0
+          },
+          "playoff": {
+            "w": 2,
+            "l": 2,
+            "t": 0
+          },
+          "result": "季後賽",
+          "awards": []
+        }
+      ]
     },
     {
       "year": "2024",
-      "name": "Chaos - ㄎㄚˇㄜˊㄙ",
+      "name": "Chaos",
+      "zhuyin": "ㄎㄚˇㄜˊㄙ",
+      "elf": "卡鵝思",
       "game": "CRESCENDO",
-      "youtube": "RNSMcuBLs2s"
+      "youtube": "RNSMcuBLs2s",
+      "repo": "https://github.com/FRC8725/2024-Robot",
+      "events": [
+        {
+          "name": "İstanbul Regional",
+          "week": "Week 2",
+          "qual": {
+            "rank": 10,
+            "teams": 51,
+            "w": 6,
+            "l": 3,
+            "t": 0
+          },
+          "playoff": {
+            "w": 2,
+            "l": 2,
+            "t": 0
+          },
+          "result": "季後賽",
+          "awards": []
+        },
+        {
+          "name": "Bosphorus Regional",
+          "week": "Week 2",
+          "qual": {
+            "rank": 12,
+            "teams": 51,
+            "w": 6,
+            "l": 3,
+            "t": 0
+          },
+          "playoff": {
+            "w": 0,
+            "l": 2,
+            "t": 0
+          },
+          "result": "季後賽",
+          "awards": []
+        }
+      ]
     },
     {
       "year": "2023",
-      "name": "Erebos - ㄜˋㄖㄨㄟˋㄅㄛㄙ",
+      "name": "Erebos",
+      "zhuyin": "ㄜˋㄖㄨㄟˋㄅㄛㄙ",
+      "elf": "餓瑞波思",
       "game": "CHARGED UP",
-      "youtube": "lOFJQkifRpo"
+      "youtube": "lOFJQkifRpo",
+      "repo": "https://github.com/FRC8725/2023-Robot",
+      "events": [
+        {
+          "name": "Hawaii Regional",
+          "week": "Week 4",
+          "qual": {
+            "rank": 17,
+            "teams": 37,
+            "w": 5,
+            "l": 6,
+            "t": 1
+          },
+          "playoff": {
+            "w": 3,
+            "l": 2,
+            "t": 0
+          },
+          "result": "季後賽",
+          "awards": []
+        }
+      ],
+      "milestones": {
+        "items": [
+          "首次打進季後賽"
+        ]
+      }
     },
     {
       "year": "2022",
-      "name": "le juggernaut - ㄓㄨˇㄗㄞˇ",
+      "name": "le juggernaut",
+      "zhuyin": "ㄓㄨˇㄗㄞˇ",
+      "elf": "主宰",
       "game": "RAPID REACT",
-      "youtube": "edgrpXRDhq4"
+      "youtube": "edgrpXRDhq4",
+      "repo": "https://github.com/FRC8725/2022-RAPID_REACT-JAVA",
+      "events": [
+        {
+          "name": "New Taipei City x Hon Hai Regional",
+          "week": "Week 1",
+          "qual": {
+            "rank": 26,
+            "teams": 35,
+            "w": 4,
+            "l": 5,
+            "t": 1
+          },
+          "playoff": null,
+          "result": "資格賽",
+          "awards": []
+        }
+      ],
+      "milestones": {
+        "items": [
+          "隊史第一個賽季"
+        ]
+      }
     }
-  ]
+  ],
+  "recordSource": {
+    "label": "The Blue Alliance",
+    "url": "https://www.thebluealliance.com/team/8725/history"
+  }
 }

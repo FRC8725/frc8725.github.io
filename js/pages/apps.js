@@ -14,6 +14,14 @@ function appCard(app) {
     ? el("img.app-card__img", { src: app.thumbnail, alt: `${app.name} 畫面`, loading: "lazy" })
     : el("span.media-fallback", { text: app.name });
 
+  // PRIVATE: needs a team sign-in (Cloudflare Access or an admin password).
+  const access = app.access
+    ? el(`span.app-card__access.app-card__access--${app.access}`, {
+        text: app.access === "public" ? "PUBLIC" : "PRIVATE",
+        title: app.access === "public" ? "公開，不用登入" : "需要隊員登入",
+      })
+    : null;
+
   const overlay = el("div.app-card__overlay", {}, [
     el("div.app-card__head", {}, [
       el("h2.app-card__name", { text: app.name }),
@@ -28,10 +36,10 @@ function appCard(app) {
     `--col:${app.col};--row:${app.row};` +
     `--col-span:${app.colSpan || 1};--row-span:${app.rowSpan || 1}`;
 
-  const children = [media, overlay];
+  const children = [media, access, overlay];
   if (app.url) {
     return el(
-      "a.app-card",
+      "a.app-card.reveal",
       {
         href: app.url,
         style,
@@ -42,7 +50,7 @@ function appCard(app) {
       children
     );
   }
-  return el("div.app-card.app-card--static", { style, "aria-label": app.name }, children);
+  return el("div.app-card.app-card--static.reveal", { style, "aria-label": app.name }, children);
 }
 
 export default async function renderApps() {

@@ -13,26 +13,42 @@ export function stripFrontMatter(src) {
   return match ? src.slice(match[0].length) : src;
 }
 
+/**
+ * Only allow safe link targets: http(s), mailto, tel, in-page/route
+ * hashes and relative paths. Anything with another scheme
+ * (javascript:, data:, vbscript: …) becomes "#".
+ */
+export function safeUrl(url) {
+  const u = url.trim();
+  const scheme = u.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (!scheme) return u; // relative path or #hash
+  return /^(https?|mailto|tel)$/i.test(scheme[1]) ? u : "#";
+}
+
 function inline(text) {
   let out = escapeHtml(text);
+  // Code, images and links become placeholders first so the bold/italic
+  // pass cannot touch their URLs or contents.
+  const tokens = [];
+  const keep = (html) => `\u0000${tokens.push(html) - 1}\u0000`;
+  out = out.replace(/`([^`]+)`/g, (_, code) => keep(`<code>${code}</code>`));
   // images: ![alt](url)
   out = out.replace(
     /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g,
     (_, alt, url, title) =>
-      `<img src="${url}" alt="${alt}"${title ? ` title="${title}"` : ""} loading="lazy" />`
+      keep(`<img src="${safeUrl(url)}" alt="${alt}"${title ? ` title="${title}"` : ""} loading="lazy" />`)
   );
   // links: [text](url)
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
-    const external = /^https?:/i.test(url);
+    const href = safeUrl(url);
+    const external = /^https?:/i.test(href);
     const rel = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-    return `<a href="${url}"${rel}>${label}</a>`;
+    return keep(`<a href="${href}"${rel}>${label}</a>`);
   });
   // bold then italic
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
-  // inline code
-  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
-  return out;
+  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
 }
 
 /** Render a Markdown string to an HTML string. */

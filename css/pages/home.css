@@ -5,9 +5,33 @@
 /* ---------------------------------------------------------------------
    Hero
    --------------------------------------------------------------------- */
+/* Story scroll: the hero is tall, its stage stays pinned while the
+   headlines swap (see heroScroll in home.js), then it hands over to ABOUT. */
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--header-height));
+  --beat-scroll: 180vh; /* scroll distance per headline; --beats is 0 without a story */
+  height: calc(100vh - var(--header-height) + var(--beats, 0) * var(--beat-scroll));
+  height: calc(100svh - var(--header-height) + var(--beats, 0) * var(--beat-scroll));
+}
+/* Snap points: the page settles on each headline instead of sliding past */
+html.story-snap {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--header-height);
+}
+.hero__snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  top: calc((100% - (100svh - var(--header-height))) * var(--at));
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+.hero__stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,6 +43,20 @@
   inset: 0;
   z-index: -1;
   background: var(--color-background);
+  /* Depth of field: the photo slowly zooms and blurs behind the headlines */
+  transform: scale(calc(1 + var(--story-p, 0) * 0.16));
+  filter: blur(calc(var(--story-p, 0) * 4px)) brightness(calc(1 - var(--story-p, 0) * 0.35));
+  will-change: transform, filter;
+}
+/* Closing curtain: the stage fades to the page colour before ABOUT */
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--color-background);
+  opacity: calc((var(--story-p, 0) - 0.9) * 10);
 }
 .hero__bg::after {
   content: "";
@@ -45,27 +83,82 @@
 .hero__slide.is-active {
   opacity: 1;
 }
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__story-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center 40%;
+  background-size: cover;
+  opacity: 0;
+}
+.hero__story-bg[data-beat="2"] {
+  background-position: center 68%; /* portrait photo: keep the faces and medals */
+}
 .hero__inner {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-block: var(--space-16);
+}
+/* All beats share one grid cell, so they sit on top of each other */
+.hero__beat {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
   gap: var(--space-6);
-  padding-block: var(--space-16);
+  will-change: opacity, transform;
+}
+.hero__beat--story {
+  opacity: 0;
+  visibility: hidden;
+  gap: var(--space-4);
+}
+.hero__eyebrow {
+  margin-bottom: calc(var(--space-6) * -0.5);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.hero__story-title {
+  font-family: inherit;
+  font-size: clamp(2.6rem, 8vw, 6.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.6);
+}
+.hero__story-text {
+  max-width: 36ch;
+  font-size: var(--text-subheading);
+  color: var(--color-text-secondary);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
 }
 .hero__logo {
   width: clamp(160px, 28vw, 260px);
   height: auto;
   filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.5));
+  /* Float uses `translate`, pointer tilt uses `transform`, so they combine. */
   animation: hero-float 6s ease-in-out infinite;
+  transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 240ms var(--ease-standard);
 }
 @keyframes hero-float {
   0%,
   100% {
-    transform: translateY(0);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-10px);
+    translate: 0 -10px;
   }
 }
 .hero__title {
@@ -84,7 +177,7 @@
   animation: hero-scroll-float 2.4s ease-in-out infinite;
   cursor: pointer;
   padding: var(--space-2);
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
   transition: color 180ms var(--ease-standard), background-color 180ms var(--ease-standard);
 }
 @keyframes hero-scroll-float {
@@ -108,33 +201,86 @@
 /* ---------------------------------------------------------------------
    ABOUT OUR TEAM
    --------------------------------------------------------------------- */
+/* Pinned like the hero: tall section, sticky stage (overflow must not be
+   hidden here, or sticky stops working). */
 .about {
   position: relative;
-  overflow: hidden;
+  height: 360vh;
+  height: 360svh;
+  scroll-snap-align: start;
 }
-.about__stripes {
+.about__stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-background);
+}
+.about__snap {
   position: absolute;
-  top: 0;
   left: 0;
-  bottom: 0;
-  width: 220px;
-  background: repeating-linear-gradient(
-    115deg,
-    transparent 0 26px,
-    rgba(198, 84, 61, 0.5) 26px 34px,
-    transparent 34px 60px
-  );
-  mask-image: linear-gradient(90deg, #000, transparent);
+  width: 1px;
+  height: 1px;
+  top: calc((100% - (100svh - var(--header-height))) * var(--at));
+  scroll-snap-align: start;
   pointer-events: none;
+}
+.about__step {
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+.about__step:first-child {
+  opacity: 1;
+  visibility: visible;
 }
 .about__inner {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.about__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.about .section-header__title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+.about .section-header__eyebrow {
+  color: var(--color-text-secondary);
+}
+/* Rotating team photos behind ABOUT (same carousel as the old hero) */
+.about__bg.hero__bg {
+  scale: none;
+  transform: none;
+  filter: none;
+  opacity: var(--about-bg-opacity, 0);
+  will-change: opacity;
+}
+.about__bg .hero__slide {
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.about__bg::after {
+  background: linear-gradient(90deg, rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.72) 55%, rgba(18, 18, 18, 0.45)),
+    linear-gradient(180deg, var(--color-background), transparent 18%, transparent 82%, var(--color-background));
+}
+.about__pause {
+  z-index: 2;
 }
 .about__body {
-  max-width: 68ch;
-  display: flex;
-  flex-direction: column;
+  max-width: 60ch;
+  display: grid;
   gap: var(--space-4);
+  align-items: start;
   color: var(--color-text-secondary);
   font-size: var(--text-subheading);
 }
@@ -201,8 +347,12 @@
    Responsive
    --------------------------------------------------------------------- */
 @media (max-width: 860px) {
-  .about__stripes {
-    width: 120px;
+  .hero {
+    --beat-scroll: 150vh;
+  }
+  /* Blurring a full-screen photo every frame is heavy on phones */
+  .hero__bg {
+    filter: brightness(calc(1 - var(--story-p, 0) * 0.4));
   }
   .about__body {
     font-size: var(--text-body);
@@ -221,8 +371,161 @@
   }
 }
 
+/* Carousel pause / play (bottom-right of the hero) */
+.hero__pause {
+  position: absolute;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: rgba(18, 18, 18, 0.55);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  backdrop-filter: blur(6px);
+  transition: color var(--duration-feedback) var(--ease-standard),
+    background-color var(--duration-feedback) var(--ease-standard);
+}
+.hero__pause:hover,
+.hero__pause:focus-visible {
+  color: var(--color-text-primary);
+  background: rgba(18, 18, 18, 0.8);
+}
+.hero__pause .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.about__more {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Scene transitions between home sections (class added by motion.js)
+   --------------------------------------------------------------------- */
+/* Sections animate their parts, not the whole box. */
+.motion-ready .reveal--scene {
+  opacity: 1;
+  translate: none;
+  scale: none;
+}
+.first.reveal--scene,
+.first.reveal--scene .first__media {
+  overflow: clip; /* the zoomed photo must not widen the page */
+}
+/* FIRST: orange band wipes open from the left, photo slides in from the
+   right and settles from a slight zoom. */
+.motion-ready .first.reveal--scene .first__content {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.motion-ready .first.reveal--scene .first__media {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1) 150ms;
+}
+.motion-ready .first.reveal--scene .first__media img {
+  scale: 1.18;
+  transition: scale 1.6s var(--ease-standard) 150ms;
+}
+.motion-ready .first.reveal--scene .first__text > * {
+  opacity: 0;
+  translate: -24px 0;
+  transition: opacity 500ms var(--ease-standard), translate 600ms var(--ease-standard);
+}
+.motion-ready .first.reveal--scene.is-visible .first__content,
+.motion-ready .first.reveal--scene.is-visible .first__media {
+  clip-path: inset(0 0 0 0);
+}
+.motion-ready .first.reveal--scene.is-visible .first__media img {
+  scale: 1;
+}
+.motion-ready .first.reveal--scene.is-visible .first__text > * {
+  opacity: 1;
+  translate: none;
+}
+.motion-ready .first.reveal--scene.is-visible .first__text > :nth-child(1) { transition-delay: 450ms; }
+.motion-ready .first.reveal--scene.is-visible .first__text > :nth-child(2) { transition-delay: 520ms; }
+.motion-ready .first.reveal--scene.is-visible .first__text > :nth-child(3) { transition-delay: 590ms; }
+.motion-ready .first.reveal--scene.is-visible .first__text > :nth-child(4) { transition-delay: 660ms; }
+.motion-ready .first.reveal--scene.is-visible .first__text > :nth-child(5) { transition-delay: 730ms; }
+
 @media (prefers-reduced-motion: reduce) {
+  /* Plain layout: no pinning, every headline shown in order */
+  .hero {
+    height: auto;
+  }
+  .hero__stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+  }
+  .hero__stage::after,
+  .hero__snap,
+  .about__snap {
+    display: none;
+  }
+  .about {
+    height: auto;
+  }
+  .about__stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+    padding-block: var(--space-16);
+  }
+  .about__bg.hero__bg {
+    opacity: 1;
+  }
+  .about__body {
+    gap: var(--space-4);
+  }
+  .about__step {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    will-change: auto;
+  }
+  .hero__inner {
+    gap: var(--space-12);
+    padding-bottom: var(--space-24);
+  }
+  .hero__beat,
+  .hero__beat--story {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero__story-bg {
+    display: none;
+  }
+  .hero__bg {
+    transform: none;
+    filter: brightness(0.7);
+    opacity: 1;
+  }
+  .motion-ready .reveal--scene *,
+  .motion-ready .reveal--scene .first__media img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
   .hero__slide {
     transition: none;
+  }
+  .hero__logo,
+  .hero__scroll {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.story-snap {
+    scroll-snap-type: none;
   }
 }

@@ -4,6 +4,7 @@
    logos keep their natural aspect ratio and wrap to fill each row.
    ===================================================================== */
 
+import { totals } from "../core/stats.js";
 import { el } from "../core/dom.js";
 import { fetchJSON } from "../core/data.js";
 import { iconSpan } from "../core/icons.js";
@@ -11,43 +12,79 @@ import { sectionDescription } from "../core/section-description.js";
 
 const TIER_CLASS = { gold: "tier--gold", silver: "tier--silver", bronze: "tier--bronze" };
 
-function sponsorItem(sponsor) {
-  const placement = [
-    ["--col", sponsor.col],
-    ["--row", sponsor.row],
-    ["--col-span", sponsor.colSpan],
-    ["--row-span", sponsor.rowSpan],
-  ]
-    .filter(([, value]) => Number.isInteger(value) && value > 0)
-    .map(([property, value]) => `${property}:${value}`)
-    .join(";");
+/** Cards per row: the fewest rows of at most `max`, filled as evenly as possible. */
+const perRow = (count, max) => Math.ceil(count / Math.ceil(count / max));
 
-  const inner = sponsor.logo
-    ? el("img.sponsor__logo", {
-        src: sponsor.logo,
-        alt: sponsor.name,
-        loading: "lazy",
-      })
-    : el("span.sponsor__name", { text: sponsor.name });
+function sponsorItem(sponsor) {
+  const inner = [
+    sponsor.logo
+      ? el("img.sponsor__logo", { src: sponsor.logo, alt: sponsor.name, loading: "lazy" })
+      : el("span.sponsor__name", { text: sponsor.name }),
+    // Name label appears on hover / focus (logo already carries the alt text).
+    sponsor.logo ? el("span.sponsor__label", { "aria-hidden": "true" }, [
+      el("span", { text: sponsor.name }),
+      sponsor.url ? iconSpan("external") : null,
+    ]) : null,
+  ];
+  const fx = { "data-spotlight": "", "data-tilt": "6" };
 
   if (sponsor.url) {
     return el(
-      "a.sponsor",
+      "a.sponsor.reveal",
       {
         href: sponsor.url,
         target: "_blank",
         rel: "noopener noreferrer",
-        "aria-label": sponsor.name,
-        style: placement || null,
+        "aria-label": `${sponsor.name}${"（另開新視窗）"}`,
+        ...fx,
       },
-      [inner]
+      inner
     );
   }
-  return el("div.sponsor", { "aria-label": sponsor.name, style: placement || null }, [inner]);
+  return el("div.sponsor.reveal", fx, inner);
+}
+
+/** Endless logo strip of every sponsor; pauses on hover. Decorative. */
+function marquee(tiers) {
+  const logos = tiers.flatMap((t) => t.sponsors || []).filter((s) => s.logo);
+  if (logos.length < 3) return null;
+  const track = () =>
+    el("div.marquee__track", {}, logos.map((s) => el("img", { src: s.logo, alt: "", loading: "lazy" })));
+  // Two copies side by side make the loop seamless.
+  return el("div.marquee", { "aria-hidden": "true" }, [track(), track()]);
+}
+
+/** "What your support built" — numbers derived from robots.json. */
+function impact(robots, stem) {
+  const { events, wins, regionalWins: titles, awards } = totals(robots);
+  const tile = (n, label) =>
+    el("div.impact__item.reveal", {}, [
+      el("span.impact__value", { "data-count-to": String(n), text: String(n) }),
+      el("span.impact__label", { text: label }),
+    ]);
+  return el("section.impact", { "aria-labelledby": "impact-title" }, [
+    el("div.container", {}, [
+      el("h2.impact__title", { id: "impact-title", text: "您的支持，帶我們走到這裡" }),
+      el("div.impact__grid", {}, [
+        tile(robots.length, "個賽季"),
+        tile(events, "場正式賽事"),
+        tile(wins, "場勝利"),
+        tile(titles, "座區域賽冠軍"),
+        tile(awards, "個獎項"),
+        // From the curated stem.json stats (not the number of articles).
+        stem?.events ? tile(stem.events, `場 STEM 課程（${stem.period}）`) : null,
+      ]),
+    ]),
+  ]);
 }
 
 export default async function renderSponsors() {
-  const data = await fetchJSON("data/sponsors.json");
+  const [data, robotsData, stemData, site] = await Promise.all([
+    fetchJSON("data/sponsors.json"),
+    fetchJSON("data/robots.json").catch(() => ({ robots: [] })),
+    fetchJSON("data/stem.json").catch(() => ({ items: [] })),
+    fetchJSON("data/site.json").catch(() => null),
+  ]);
   const page = el("div.page.sponsors");
   const description = await sectionDescription(data.description);
 
@@ -61,24 +98,24 @@ export default async function renderSponsors() {
           description,
         ]),
         el(
-          "button.btn.btn--primary",
+          "a.btn.btn--primary",
           {
-            // Action intentionally left blank for now (per spec).
-            "aria-disabled": "true",
-            title: "即將開放",
+            href: `mailto:${site?.contact?.email || "nsshfrc@gm.nssh.ntpc.edu.tw"}?subject=${encodeURIComponent("贊助合作洽詢 — FRC 8725")}`,
+            title: "寄信洽詢贊助",
           },
-          [el("span", { text: data.ctaLabel || "Become a Sponsor" }), iconSpan("arrow-right")]
+          [el("span", { text: data.ctaLabel || "Become a Sponsor" }), iconSpan("mail")]
         ),
       ]),
     ])
   );
 
+  page.append(marquee(data.tiers) || "", impact(robotsData.robots || [], stemData.stats));
+
   /* ---- Tiers ---- */
   const tiersWrap = el("div.container.sponsors__tiers");
   for (const tier of data.tiers) {
     if (!tier.sponsors?.length) continue;
-    const columns = tier.grid?.columns || 1;
-    const rows = tier.grid?.rows || Math.ceil(tier.sponsors.length / columns);
+    const count = tier.sponsors.length;
     const tierSection = el(
       `section.tier.${TIER_CLASS[tier.id] || ""}`,
       { "aria-labelledby": `tier-${tier.id}` },
@@ -89,7 +126,7 @@ export default async function renderSponsors() {
         ]),
         el(
           "div.tier__grid",
-          { style: `--cols:${columns};--rows:${rows}` },
+          { style: `--per-row-wide:${perRow(count, 4)};--per-row-medium:${perRow(count, 2)}` },
           tier.sponsors.map(sponsorItem)
         ),
       ]

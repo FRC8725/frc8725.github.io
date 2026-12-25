@@ -65,7 +65,16 @@
   color: var(--color-text-primary);
 }
 .nav-link[aria-current="page"] {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+/* Thin divider between nav groups (首頁 ｜ 內容 ｜ 工具) */
+.nav-divider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin-inline: var(--space-2);
+  background: var(--color-border-strong);
 }
 
 .nav-toggle {
@@ -91,7 +100,8 @@
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(24px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
@@ -128,7 +138,6 @@
   flex-direction: column;
   gap: var(--space-4);
   max-width: 32ch;
-  font-family: "elffont-rock", var(--font-family);
 }
 .footer__logo {
   display: inline-flex;
@@ -165,11 +174,11 @@
   color: var(--color-text-secondary);
 }
 .footer__item .icon {
-  color: var(--color-primary);
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 .footer__item a:hover {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 .footer__social {
   display: flex;
@@ -188,8 +197,8 @@
     background-color var(--duration-feedback) var(--ease-standard);
 }
 .footer__social a:hover {
-  color: var(--color-text-on-primary);
-  background: var(--color-primary);
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
 }
 .footer__bottom {
   border-top: var(--border-hairline);
@@ -216,7 +225,12 @@
     transition: max-height var(--duration-page) var(--ease-standard);
   }
   .site-nav.is-open {
-    max-height: 70vh;
+    /* Fit the space under the header and scroll if links don't fit
+       (phones held sideways, short windows). */
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     box-shadow: var(--shadow-md);
   }
   .site-nav__list {
@@ -228,6 +242,11 @@
   .nav-link {
     padding: var(--space-4);
     border-radius: var(--radius-md);
+  }
+  .nav-divider {
+    width: auto;
+    height: 1px;
+    margin: var(--space-2) var(--space-4);
   }
 
   .footer__inner {
@@ -246,5 +265,57 @@
   }
   .section {
     padding-block: var(--space-16);
+  }
+}
+
+/* Mid widths: tighten the header so all links fit */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .site-header__inner {
+    gap: var(--space-3);
+  }
+  .site-nav__list {
+    gap: 0;
+  }
+  .nav-link {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Scroll-driven background (core/scroll-bg.js)
+   --------------------------------------------------------------------- */
+.scroll-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scroll-bg__svg {
+  width: 100%;
+  height: 100%;
+}
+.scroll-bg__gear {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.07);
+  stroke-width: 1.5;
+}
+.scroll-bg__trace {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+.scroll-bg__nodes circle {
+  fill: var(--color-primary);
+  opacity: calc(var(--bg-p, 0) * 0.6);
+}
+@media (max-width: 760px) {
+  .scroll-bg__trace,
+  .scroll-bg__nodes {
+    display: none; /* edges are too close to the text on phones */
+  }
+  .scroll-bg__gear {
+    stroke: rgb(255 255 255 / 0.05);
   }
 }

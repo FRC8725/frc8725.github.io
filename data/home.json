@@ -27,13 +27,23 @@
         "assets/img/home-background/vertical/10.png"
       ]
     },
-    "slideInterval": 5000
+    "slideInterval": 5000,
+    "eyebrow": "FRC 8725 · Misty Panther",
+    "story": [
+      {
+        "title": "example",
+        "text": "Bosphorus 與 Yeditepe 區域賽，隊史第一次舉起冠軍旗。",
+        "accent": "冠軍",
+        "background": "assets/img/2026/yeditepe-alliance-celebration.webp"
+      }
+    ],
+    "video": "assets/video/shooting.mp4"
   },
   "about": {
     "eyebrow": "Who We Are",
     "title": "ABOUT OUR TEAM",
     "paragraphs": [
-      "我們是來自南山中學的FRC機器人團隊", 
+      "我們是來自南山中學的FRC機器人團隊",
       "-FRC 8725 Misty Panther (8725是FIRST大會指定本校FRC團隊的正式隊伍編號)。",
       "我們成立於2021年暑假，致力於挑戰中型與大型工業機器人競賽，團隊目標是代表臺灣挑戰FRC世界第一機器人大賽，登上世界舞台。"
     ]
@@ -44,7 +54,10 @@
       "FIRST（For Inspiration and Recognition of Science and Technology）是一個為高中學生設立的非營利組織，目標是打造一個科學與科技受到重視、年輕人以成為科技英雄為夢想的世界。",
       "透過 FIRST Robotics Competition，學生能在真實的工程挑戰中學習與成長，並體會團隊合作與良性競爭（Gracious Professionalism）的精神。"
     ],
-    "cta": { "label": "了解更多 FIRST", "url": "https://www.firstinspires.org/" },
+    "cta": {
+      "label": "了解更多 FIRST",
+      "url": "https://www.firstinspires.org/"
+    },
     "image": "assets/img/first.jpg",
     "imageAlt": "FIRST 機器人競賽現場"
   }
